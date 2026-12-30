@@ -8,14 +8,20 @@ import { applyFault, assertFreshRef, FaultError } from './faults.mjs';
 export const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 function resolveCliExecution(cliBin) {
-  if (process.platform === 'win32' && cliBin === 'playwright-cli') {
-    for (const dir of (process.env.PATH ?? '').split(';')) {
-      const jsEntry = join(dir, 'node_modules', '@playwright', 'cli', 'playwright-cli.js');
-      if (existsSync(jsEntry)) {
-        return { command: process.execPath, prefix: [jsEntry], shell: false };
-      }
+  if (cliBin === 'playwright-cli') {
+    const localEntry = resolve(REPO_ROOT, 'node_modules', '@playwright', 'cli', 'playwright-cli.js');
+    if (existsSync(localEntry)) {
+      return { command: process.execPath, prefix: [localEntry], shell: false };
     }
-    return { command: `${cliBin}.cmd`, prefix: [], shell: true };
+    if (process.platform === 'win32') {
+      for (const dir of (process.env.PATH ?? '').split(';')) {
+        const jsEntry = join(dir, 'node_modules', '@playwright', 'cli', 'playwright-cli.js');
+        if (existsSync(jsEntry)) {
+          return { command: process.execPath, prefix: [jsEntry], shell: false };
+        }
+      }
+      return { command: `${cliBin}.cmd`, prefix: [], shell: true };
+    }
   }
   return { command: cliBin, prefix: [], shell: false };
 }

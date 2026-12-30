@@ -17,7 +17,7 @@
 | Regression runner | `npx playwright test` against `tests/*.spec.ts` | Article's 0-Token regression; no model or CLI calls |
 | Evidence scope | Level A + core browser execution | Dashboard/Allure/video/GIF/live-model/Promptfoo not selected |
 | CI | `.github/workflows/ci.yml` skeleton (offline gate) | Hosted execution NOT VERIFIED until observed |
-| Evidence retention | Small JSON/Markdown reports, YAML snapshots, small PNG screenshots under `results/` and `evidence/`; generated dirs gitignored | Inspectable evidence without committing large media |
+| Evidence retention | Commit small inspectable reports/YAML/PNG under `results/sample/` (37 KB); ignore regenerated `results/final/`, `results/probe-evidence/`, `results/regression-demo/` | Inspectable evidence after clone without committing large regenerated outputs |
 
 ### Starter adaptation mapping (deviation recorded)
 The pack's `template/starter/` is a Python/uv sample ("record-status lookup"). Its structure was adapted to the Node/Playwright target:
@@ -51,6 +51,7 @@ No sample-domain strings, fixtures, tools, or docs from the starter remain.
 |---|---|
 | `npm test` | `node --test tests/*.test.mjs`; exit `0` only when offline unit/integration tests pass; no model or live external calls |
 | `node scripts/probe_target.mjs` | Exit `0` only when local target health, real `playwright-cli` open/snapshot/fill/click/screenshot/close, guard refusal, and regression spec checks pass |
+| `HUMAN_SIGNOFF=approved npm run pipeline` | Four-step entry point `src/cli.mjs`: writes `data/cases.json`, runs real CLI suite/report, solidifies `tests/login.spec.ts`; fails closed without approved human sign-off |
 | `RESULTS_DIR=results/final bash scripts/run_evals.sh` | Sets deterministic mode, `HUMAN_SIGNOFF=approved`, `DEMO_FAULT=none`; runs `npm test`, target probe, deterministic scenario suite, and `npx playwright test`; exits `0` only on success; final line exactly `== all demo gates passed ==` |
 | `node scripts/run_suite.mjs --export <path>` | Runs all deterministic scenarios via the adapter seam and writes a JSON run record; exits `0` only when all pass |
 | `node scripts/prepare_regression_demo.mjs` | Exports `baseline.json`, `faulted.json`, `reverted.json` under `results/regression-demo/` |

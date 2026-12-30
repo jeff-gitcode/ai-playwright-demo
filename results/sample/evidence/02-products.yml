@@ -1,0 +1,7 @@
+- generic [active] [ref=f1e1]:
+  - heading "Products" [level=1] [ref=f1e2]
+  - paragraph [ref=f1e3]: demo_user
+  - list [ref=f1e4]:
+    - listitem [ref=f1e5]: Synthetic Item A
+    - listitem [ref=f1e6]: Synthetic Item B
+    - listitem [ref=f1e7]: Synthetic Item C

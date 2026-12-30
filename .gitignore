@@ -1,5 +1,8 @@
 node_modules/
-results/
+results/*
+!results/.gitkeep
+# Small inspectable evidence committed for external review; regenerated outputs remain ignored.
+!results/sample/
 .playwright-cli/
 .playwright-cache/
 test-results/

@@ -1,0 +1,117 @@
+{
+  "run_id": "run-b247d71e",
+  "timestamp": "2026-12-30T01:56:56.813Z",
+  "mode": "deterministic",
+  "fault": "none",
+  "results": [
+    {
+      "scenario_id": "SC-01",
+      "status": "PASS",
+      "score": 1,
+      "failed_element": null,
+      "evidence": {
+        "snapshots": [],
+        "screenshots": []
+      }
+    },
+    {
+      "scenario_id": "SC-02",
+      "status": "PASS",
+      "score": 1,
+      "failed_element": null,
+      "evidence": {
+        "snapshots": [],
+        "screenshots": []
+      }
+    },
+    {
+      "scenario_id": "SC-03",
+      "status": "PASS",
+      "score": 1,
+      "failed_element": null,
+      "evidence": {
+        "snapshots": [],
+        "screenshots": []
+      }
+    },
+    {
+      "scenario_id": "SC-04",
+      "status": "PASS",
+      "score": 1,
+      "failed_element": null,
+      "evidence": {
+        "snapshots": [
+          "results/final/evidence/01-login.yml",
+          "results/final/evidence/02-products.yml"
+        ],
+        "screenshots": [
+          "results/final/evidence/03-products.png"
+        ]
+      }
+    },
+    {
+      "scenario_id": "SC-05",
+      "status": "PASS",
+      "score": 1,
+      "failed_element": null,
+      "evidence": {
+        "snapshots": [],
+        "screenshots": []
+      }
+    },
+    {
+      "scenario_id": "SC-06",
+      "status": "PASS",
+      "score": 1,
+      "failed_element": null,
+      "evidence": {
+        "snapshots": [
+          "results/final/evidence/04-human-gate.yml"
+        ],
+        "screenshots": [
+          "results/final/evidence/05-human-gate.png"
+        ]
+      }
+    },
+    {
+      "scenario_id": "SC-07",
+      "status": "PASS",
+      "score": 1,
+      "failed_element": null,
+      "evidence": {
+        "snapshots": [],
+        "screenshots": []
+      }
+    },
+    {
+      "scenario_id": "SC-08",
+      "status": "PASS",
+      "score": 1,
+      "failed_element": null,
+      "evidence": {
+        "snapshots": [],
+        "screenshots": []
+      }
+    },
+    {
+      "scenario_id": "SC-09",
+      "status": "PASS",
+      "score": 1,
+      "failed_element": null,
+      "evidence": {
+        "snapshots": [],
+        "screenshots": []
+      }
+    }
+  ],
+  "summary": {
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0
+  },
+  "overall_status": "PASS",
+  "environment": {
+    "node": "v24.11.1",
+    "target_url": "http://127.0.0.1:4173/login"
+  }
+}

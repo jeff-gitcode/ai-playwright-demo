@@ -10,7 +10,10 @@ Recorded after all edits. Exact commands, counts, durations, exit codes, and art
 | 4 | `node scripts/prepare_regression_demo.mjs` | `0` | baseline 9/0, faulted 8/1, reverted 9/0 (25.998s) | `results/regression-demo/*.json` |
 | 5 | `node scripts/compare_runs.mjs results/regression-demo/baseline.json results/regression-demo/faulted.json` | `1` | `REGRESSION: 1 scenario(s) regressed`, `SC-04 pass_to_fail` | stdout |
 | 6 | `node scripts/compare_runs.mjs results/regression-demo/baseline.json results/regression-demo/reverted.json` | `0` | `OK: no regression` | stdout |
-| 7 | `node scripts/check_markdown.mjs` | `0` | `markdown validation: 46 files, 0 error(s)` | docs/, README.md, prompts/ |
+| 7 | `HUMAN_SIGNOFF=approved npm run pipeline` | `0` | `Step 1: 6 cases; Step 2-3: 9/9 passed; Step 4: tests/login.spec.ts solidified` | `src/cli.mjs`, `data/cases.json`, `tests/login.spec.ts` |
+| 8 | `node scripts/check_markdown.mjs` | `0` | `markdown validation: 48 files, 0 error(s)` | docs/, README.md, prompts/, template/poc-build-prompt.md |
+
+Committed small evidence: `results/sample/` (37 KB: `report.json`, `report.md`, `run_export.json`, `evidence/*.yml`, `evidence/*.png`). Regenerated `results/final/`, `results/probe-evidence/`, `results/regression-demo/` are gitignored. `npm ci` with `@playwright/cli@0.1.27` devDependency → `./node_modules/.bin/playwright-cli --version` = `0.1.27`; gate wall 18.935s; offline test duration 464.2ms.
 
 All commands were rerun from the final tree after the last documentation edit.
 

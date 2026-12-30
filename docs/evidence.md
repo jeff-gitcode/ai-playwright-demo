@@ -24,13 +24,14 @@ All values below were observed locally on 2026-12-30 in `D:/dev/ai-playwright-de
 | Compare faulted | `node scripts/compare_runs.mjs results/regression-demo/baseline.json results/regression-demo/faulted.json` | `REGRESSION: 1 scenario(s) regressed`, SC-04 `pass_to_fail`, exit `1` |
 | Compare reverted | `node scripts/compare_runs.mjs results/regression-demo/baseline.json results/regression-demo/reverted.json` | `OK: no regression`, exit `0` |
 
-## Retained small evidence (generated/ignored under `results/`)
-- `results/final/report.json`, `results/final/report.md`, `results/final/run_export.json`
-- `results/final/evidence/01-login.yml`, `02-products.yml`, `03-products.png`, `04-human-gate.yml`, `05-human-gate.png`
-- `results/probe-evidence/*` (probe snapshots and screenshots)
-- `results/regression-demo/{baseline,faulted,reverted}.json`
+## Committed small evidence (`results/sample/`, 37 KB)
+- `results/sample/report.json`, `report.md`, `run_export.json`
+- `results/sample/evidence/01-login.yml`, `02-products.yml`, `03-products.png`, `04-human-gate.yml`, `05-human-gate.png`
 
-All `results/` outputs are gitignored per `docs/build-contract.md` retention policy; `data/cases.json` and `tests/login.spec.ts` are committed deterministic artifacts.
+## Generated outputs (ignored under `results/`)
+- `results/final/*`, `results/probe-evidence/*`, `results/regression-demo/*`
+
+Policy in `docs/build-contract.md` and `.gitignore`: commit small inspectable evidence under `results/sample/`, keep regenerated outputs gitignored; `data/cases.json` and `tests/login.spec.ts` are committed deterministic artifacts.
 
 ## NOT VERIFIED
 - Hosted CI / GitHub Actions execution

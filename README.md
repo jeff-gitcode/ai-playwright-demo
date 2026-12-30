@@ -29,14 +29,15 @@ Full architecture, detailed design, journeys, and tooling inventory: [`docs/syst
 
 | Check | Command | Observed result |
 |---|---|---|
-| Offline tests | `npm test` | 29 tests, 29 pass, 0 fail (~0.45s) |
+| Offline tests | `npm test` | 29 tests, 29 pass, 0 fail (464.2ms) |
 | Target probe | `node scripts/probe_target.mjs` | `target probe: 6/6 checks passed` |
 | Deterministic suite | `node scripts/run_suite.mjs --export results/final/run_export.json` | 9 passed, 0 failed |
 | Solidified regression | `npx playwright test` | 1 passed (1.6s) |
-| One-command gate | `RESULTS_DIR=results/final bash scripts/run_evals.sh` | exit `0`; final line `== all demo gates passed ==` (18.828s) |
+| One-command gate | `RESULTS_DIR=results/final bash scripts/run_evals.sh` | exit `0`; final line `== all demo gates passed ==` (18.935s) |
 | Regression compare (fault) | `node scripts/compare_runs.mjs results/regression-demo/baseline.json results/regression-demo/faulted.json` | exit `1` (`SC-04 pass_to_fail`) |
 | Regression compare (revert) | `node scripts/compare_runs.mjs results/regression-demo/baseline.json results/regression-demo/reverted.json` | exit `0` (`OK: no regression`) |
-| Markdown validation | `node scripts/check_markdown.mjs` | 46 files, 0 errors |
+| Four-step pipeline | `HUMAN_SIGNOFF=approved npm run pipeline` | 6 cases; 9/9 scenarios passed; `tests/login.spec.ts` solidified |
+| Markdown validation | `node scripts/check_markdown.mjs` | 48 files, 0 errors |
 
 Hosted CI execution, live AI agent / MCP, and third-party "80%" benchmark: **NOT VERIFIED**.
 
@@ -53,6 +54,7 @@ npm ci
 playwright-cli install --skills        # installs .claude/skills/playwright-cli/SKILL.md
 npm test
 node scripts/probe_target.mjs
+HUMAN_SIGNOFF=approved npm run pipeline
 RESULTS_DIR=results/final bash scripts/run_evals.sh
 node scripts/prepare_regression_demo.mjs
 node scripts/compare_runs.mjs results/regression-demo/baseline.json results/regression-demo/faulted.json   # exit 1
@@ -97,7 +99,8 @@ docs/                            Step 0-8 specs, architecture, evidence, trainin
 evals/                           scenarios, adapter seam, checks, suite runner
 playwright.config.ts             webServer + Playwright Test config
 prompts/                         reusable adoption + architecture prompts
-results/                         generated evidence (gitignored)
+results/sample/                  committed small inspectable evidence (37 KB)
+results/final/, results/probe-evidence/, results/regression-demo/   regenerated outputs (gitignored)
 scripts/                         gate, probes, regression export/compare, Markdown check
 skills/                          project requirement-to-cases and CLI execution SOP Skills
 src/                             config, faults, CLI runner, requirements, report, solidify, compare

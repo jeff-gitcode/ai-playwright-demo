@@ -18,8 +18,14 @@ jobs:
       - run: playwright-cli --version
       - run: playwright-cli install --skills
       - run: npx playwright install chromium
-      - run: RESULTS_DIR=results/final bash scripts/run_evals.sh
-      - run: node scripts/prepare_regression_demo.mjs
+      - name: Offline tests
+        run: npm test
+      - name: Target probe
+        run: node scripts/probe_target.mjs
+      - name: One-command gate
+        run: RESULTS_DIR=results/final bash scripts/run_evals.sh
+      - name: Regression exports
+        run: node scripts/prepare_regression_demo.mjs
       - name: Regression compare (faulted must exit 1)
         run: |
           if node scripts/compare_runs.mjs results/regression-demo/baseline.json results/regression-demo/faulted.json; then

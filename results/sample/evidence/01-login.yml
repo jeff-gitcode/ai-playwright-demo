@@ -1,0 +1,10 @@
+- generic [active] [ref=e1]:
+  - heading "Sign in" [level=1] [ref=e2]
+  - generic [ref=e3]:
+    - text: Username
+    - textbox "Username" [ref=e4]
+    - text: Password
+    - textbox "Password" [ref=e5]
+    - button "Login" [ref=e6]
+  - link "Captcha login (human only)" [ref=e7] [cursor=pointer]:
+    - /url: /human-gate

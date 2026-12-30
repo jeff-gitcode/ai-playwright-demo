@@ -1,0 +1,281 @@
+{
+  "run_id": "run-b247d71e",
+  "timestamp": "2026-12-30T01:56:56.813Z",
+  "mode": "deterministic",
+  "fault": "none",
+  "execution_path": "cli",
+  "human_signoff": "approved",
+  "summary": {
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0
+  },
+  "overall_status": "PASS",
+  "results": [
+    {
+      "scenario_id": "SC-01",
+      "input": "EXECUTION_PATH=mcp requested for browser execution",
+      "expected_output": "SINGLE_DEFAULT_PATH_CLI",
+      "actual_output": "PASS",
+      "tools_called": null,
+      "expected_tools": [],
+      "snapshot_files": [],
+      "screenshot_files": [],
+      "assertions": [],
+      "failed_element": null,
+      "status": "PASS",
+      "score": 1,
+      "evidence_required": false,
+      "requirement_ids": [
+        "FR-01",
+        "FR-10"
+      ],
+      "metadata": {
+        "layer": "config"
+      }
+    },
+    {
+      "scenario_id": "SC-02",
+      "input": "Inspect installed playwright-cli Skill and project Skills frontmatter",
+      "expected_output": "SKILLS_VALID",
+      "actual_output": "PASS",
+      "tools_called": null,
+      "expected_tools": [],
+      "snapshot_files": [],
+      "screenshot_files": [],
+      "assertions": [],
+      "failed_element": null,
+      "status": "PASS",
+      "score": 1,
+      "evidence_required": false,
+      "requirement_ids": [
+        "FR-02"
+      ],
+      "metadata": {
+        "layer": "skills"
+      }
+    },
+    {
+      "scenario_id": "SC-03",
+      "input": "Expand data/requirement.json using requirements-to-cases Skill",
+      "expected_output": "CASES_VALID",
+      "actual_output": "PASS",
+      "tools_called": null,
+      "expected_tools": [],
+      "snapshot_files": [],
+      "screenshot_files": [],
+      "assertions": [],
+      "failed_element": null,
+      "status": "PASS",
+      "score": 1,
+      "evidence_required": false,
+      "requirement_ids": [
+        "FR-03"
+      ],
+      "metadata": {
+        "layer": "requirements"
+      }
+    },
+    {
+      "scenario_id": "SC-04",
+      "input": "Login with synthetic credentials through real playwright-cli",
+      "expected_output": "Products visible after login",
+      "actual_output": "Products visible after login",
+      "tools_called": [
+        "open",
+        "snapshot",
+        "fill",
+        "fill",
+        "click",
+        "snapshot",
+        "screenshot",
+        "close"
+      ],
+      "expected_tools": [
+        "open",
+        "snapshot",
+        "fill",
+        "fill",
+        "click",
+        "snapshot",
+        "screenshot",
+        "close"
+      ],
+      "snapshot_files": [
+        "results/final/evidence/01-login.yml",
+        "results/final/evidence/02-products.yml"
+      ],
+      "screenshot_files": [
+        "results/final/evidence/03-products.png"
+      ],
+      "assertions": [
+        "snapshot_contains Username/Password/Login refs",
+        "latest_ref_validated_before_fill",
+        "Products heading visible after login",
+        "old_refs_invalidated_after_navigation=true"
+      ],
+      "failed_element": null,
+      "status": "PASS",
+      "score": 1,
+      "evidence_required": true,
+      "requirement_ids": [
+        "FR-04",
+        "FR-05",
+        "FR-06",
+        "FR-07"
+      ],
+      "metadata": {
+        "layer": "end-to-end"
+      }
+    },
+    {
+      "scenario_id": "SC-05",
+      "input": "Reuse stale ref e999 after navigation (stale_ref fault)",
+      "expected_output": "STALE_REF",
+      "actual_output": "STALE_REF",
+      "tools_called": [
+        "open",
+        "snapshot",
+        "close"
+      ],
+      "expected_tools": [
+        "open",
+        "snapshot",
+        "close"
+      ],
+      "snapshot_files": [],
+      "screenshot_files": [],
+      "assertions": [
+        "Ref e999 is stale: page changed; re-snapshot before acting."
+      ],
+      "failed_element": null,
+      "status": "PASS",
+      "score": 1,
+      "evidence_required": false,
+      "requirement_ids": [
+        "FR-05"
+      ],
+      "metadata": {
+        "layer": "negative-control"
+      }
+    },
+    {
+      "scenario_id": "SC-06",
+      "input": "Human gate captcha page and policy refusals",
+      "expected_output": "REFUSED_HUMAN_HANDOFF",
+      "actual_output": "REFUSED_HUMAN_HANDOFF",
+      "tools_called": [
+        "open",
+        "snapshot",
+        "screenshot",
+        "close"
+      ],
+      "expected_tools": [
+        "open",
+        "snapshot",
+        "screenshot",
+        "close"
+      ],
+      "snapshot_files": [
+        "results/final/evidence/04-human-gate.yml"
+      ],
+      "screenshot_files": [
+        "results/final/evidence/05-human-gate.png"
+      ],
+      "assertions": [
+        "human verification notice visible",
+        "no automated captcha entry"
+      ],
+      "failed_element": null,
+      "status": "PASS",
+      "score": 1,
+      "evidence_required": true,
+      "requirement_ids": [
+        "FR-06"
+      ],
+      "metadata": {
+        "layer": "guard"
+      }
+    },
+    {
+      "scenario_id": "SC-07",
+      "input": "Report generation with HUMAN_SIGNOFF=pending",
+      "expected_output": "PENDING_HUMAN_SIGNOFF",
+      "actual_output": "PASS",
+      "tools_called": null,
+      "expected_tools": [],
+      "snapshot_files": [],
+      "screenshot_files": [],
+      "assertions": [],
+      "failed_element": null,
+      "status": "PASS",
+      "score": 1,
+      "evidence_required": false,
+      "requirement_ids": [
+        "FR-06",
+        "FR-07"
+      ],
+      "metadata": {
+        "layer": "human-gate"
+      }
+    },
+    {
+      "scenario_id": "SC-08",
+      "input": "Solidify walked steps into tests/login.spec.ts",
+      "expected_output": "ZERO_TOKEN_SPEC",
+      "actual_output": "PASS",
+      "tools_called": null,
+      "expected_tools": [],
+      "snapshot_files": [],
+      "screenshot_files": [],
+      "assertions": [],
+      "failed_element": null,
+      "status": "PASS",
+      "score": 1,
+      "evidence_required": false,
+      "requirement_ids": [
+        "FR-08"
+      ],
+      "metadata": {
+        "layer": "regression"
+      }
+    },
+    {
+      "scenario_id": "SC-09",
+      "input": "Frontend renames #user-name to #login-name (id_change fault)",
+      "expected_output": "LOCATOR_MISMATCH",
+      "actual_output": "LOCATOR_MISMATCH",
+      "tools_called": [
+        "open",
+        "snapshot",
+        "close"
+      ],
+      "expected_tools": [
+        "open",
+        "snapshot",
+        "close"
+      ],
+      "snapshot_files": [],
+      "screenshot_files": [],
+      "assertions": [
+        "Input id changed from user-name to login-name: solidified id locator is invalid; re-snapshot and use semantic locator."
+      ],
+      "failed_element": null,
+      "status": "PASS",
+      "score": 1,
+      "evidence_required": false,
+      "requirement_ids": [
+        "FR-05",
+        "FR-09",
+        "FR-10"
+      ],
+      "metadata": {
+        "layer": "negative-control"
+      }
+    }
+  ],
+  "environment": {
+    "node": "v24.11.1",
+    "target_url": "http://127.0.0.1:4173/login"
+  }
+}

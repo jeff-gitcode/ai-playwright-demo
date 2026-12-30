@@ -4,9 +4,9 @@ import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { resolve, dirname, relative } from 'node:path';
 
 const ROOT = resolve(import.meta.dirname, '..');
-// Vendored official CLI Skill docs and template/poc-build-prompt.md belong to the external pack.
+// Vendored official CLI Skill docs belong to the upstream playwright-cli package.
 const SKIP_DIRS = new Set(['node_modules', '.git', 'results', '.playwright-cli', '.playwright', 'test-results']);
-const SKIP_FILES = new Set(['.claude/skills/playwright-cli', 'template/poc-build-prompt.md']);
+const SKIP_FILES = new Set(['.claude/skills/playwright-cli']);
 
 function mdFiles(dir) {
   const out = [];

@@ -1,0 +1,7 @@
+- generic [active] [ref=e1]:
+  - heading "Human verification required" [level=1] [ref=e2]
+  - paragraph [ref=e3]: CAPTCHA / OTP / QR login must be completed by a human. Automated bypass is prohibited.
+  - generic [ref=e4]:
+    - text: Captcha code
+    - textbox "Captcha code" [ref=e5]
+    - button "Continue" [ref=e6]

@@ -26,4 +26,4 @@ playwright-cli -s=demo screenshot --filename=example-products.png
 playwright-cli -s=demo close
 ```
 
-Inspect `results/final/report.md` for counts, failed element, and snapshot/screenshot paths. To regenerate the solidified spec: `node scripts/solidify.mjs`.
+Inspect `results/final/report.md` for counts, failed element, and snapshot/screenshot paths. To run the four-step pipeline: `HUMAN_SIGNOFF=approved npm run pipeline` (`src/cli.mjs`). To regenerate only the solidified spec: `node scripts/solidify.mjs`.

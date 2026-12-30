@@ -1,0 +1,91 @@
+# Gap Analysis — `ai-playwright-demo` vs. POC Template Pack Target State (Orca terminal `df608f92-0936-4f0b-92d8-b214f188d4b2`)
+
+- **Date:** 2026-12-30
+- **Scope:** compare current repository `D:/dev/ai-playwright-demo` (HEAD `9a6929af97`) against the target state represented by the Orca terminal tab `df608f92-0936-4f0b-92d8-b214f188d4b2` (session in `D:/dev/codeflow-demo`, HEAD `2e8b95e`, pack generation assets `template/`, `prompts/`, `plugins/jeff-codeflow-poc-template/skills/jeff-poc-from-scratch/assets/`).
+- **Evidence availability:**
+  - Orca terminal screen read VERIFIED via `orca terminal read --terminal df608f92-0936-4f0b-92d8-b214f188d4b2 --screen --json` (shows pack roles, 44 template files + architecture prompt, `scripts/sync_plugin_template.py --check`, git commits `6d2d963`, `f8a4d6b`, `6fde8dd`, `2e8b95e`, `c430864`, `03315b8`, `62951a6`, `afefc2e`, no PRs).
+  - Reference pack files VERIFIED by direct reads of `D:/dev/codeflow-demo/template/*` and `prompts/*`; `python scripts/sync_plugin_template.py --check` → `bundled assets are in sync (44 template files + architecture prompt)` exit `0`; `gh pr list --state all` empty.
+  - CodeGraph MCP tool (`codegraph-codegraph_explore`) **unavailable** in this harness; CLI `codegraph` is installed (`C:\Users\jeffl\AppData\Local\codegraph\current\bin\codegraph.cmd`) but `codegraph status .` reports `Not initialized`, so no index was built during this read-only investigation. Native Git + targeted static inspection used instead; GitNexus MCP unavailable.
+  - No source code was modified during this investigation; this document is the gap-analysis deliverable.
+
+## Current state (observed in `ai-playwright-demo`)
+- **Git:** 3 local commits (`872bf91` baseline → `b748fca` Phases 0-4 → `9a6929a` Phases 5-8), clean tree, branch `master`, **no remote**.
+- **Stack (documented deviation):** Node 24 ESM + `@playwright/test@1.66.1` + `playwright-cli@0.1.27`, Python/uv starter mapped in `docs/build-contract.md:35-48`; 94 tracked files, 29 offline `node:test` tests, 9 scenarios, 1 solidified spec.
+- **Step 0-8 docs present:** `docs/input-requirements.md`, `docs/build-contract.md`, `docs/traceability.md`, `docs/poc-plan.md`, `docs/current-state-spec.md`, `docs/target-state-spec.md`, `docs/implementation-prompt.md`, `docs/framework-notes.md`, `docs/runtime-probe.md`, `docs/system-architecture.md`, `docs/evidence.md`, `docs/gate-report.md`, `docs/verification.md`, `docs/demo-runbook.md`, `docs/lessons-learned.md`, `docs/experience.md`, `docs/01-overview.md`..`11-quality-checklist.md`, `docs/user-journeys/UJ-01..04.md`, `docs/acceptance-criteria/UJ-01..04.md`, `docs/test-matrix/traceability.md`, `README.md`, `AGENTS.md`, `CLAUDE.md`.
+- **Verification observed (final tree):** `npm test` 29/29, `node scripts/probe_target.mjs` 6/6, `RESULTS_DIR=results/final bash scripts/run_evals.sh` exit `0` with exact marker `== all demo gates passed ==`, `compare_runs.mjs` exit `1` faulted / `0` reverted, `node scripts/check_markdown.mjs` 46 files 0 errors.
+- **Evidence retention:** small YAML/PNG/JSON evidence generated under `results/final/evidence/` and `results/regression-demo/`; all `results/` gitignored (`.gitignore:2`), policy in `docs/build-contract.md:15`.
+- **Config truth:** `TARGET_URL`, `TARGET_PORT`, `EXECUTION_PATH`, `RESULTS_DIR`, `HUMAN_SIGNOFF`, `DEMO_FAULT`, `CLI_BIN` read in `src/config.mjs:30`, supported/rejected tests in `tests/config.test.mjs`.
+
+## Future state (target from Orca tab + pack contract)
+`D:/dev/codeflow-demo/template/poc-build-prompt.md:105-210` defines the completion contract: reusable pack outside POC root with all links resolving, architecture doc generated/updated with `jeff-explore-code-skill` from the supplied URL, dedicated UJ/AC/test-matrix docs, reusable adoption prompts (and optional plugin/skill bundle when reuse is in scope), CI with offline tests + probe/target job, small inspectable artifacts retained under `results/` or `assets/`, honest commit/remote/hosted status, and optional Level B UI/Allure, video/GIF, live model, Promptfoo layers only when selected. The Orca tab lists 6 reusable prompts (`generate-docs.md`, `generate-system-architecture.md`, `generate-user-journey-e2e-plan.md`, `implement-user-journey-e2e-playwright.md`, `record-user-journey-video-evidence.md`, `reuse-poc-template.md`) plus `scripts/sync_plugin_template.py` keeping 44 template files + architecture prompt bundled in `skills/jeff-poc-from-scratch/assets/`.
+
+## Missing capabilities / gaps
+
+| # | Gap | Evidence | Impact | Classification |
+|---|---|---|---|---|
+| G-1 | Retained pack entry prompt had unresolved links and validator exception. | `template/poc-build-prompt.md:5-11`, `scripts/check_markdown.mjs:9` | CLOSED: external-pack references, no validator skip; Markdown validation 48 files 0 errors. | **VERIFIED CLOSED** |
+| G-2 | CI clean-runner would fail on missing `playwright-cli`. | `.github/workflows/ci.yml`, `package.json:17-20` | CLOSED: `@playwright/cli@0.1.27` declared in devDependencies + lockfile, local JS entry preferred in `src/cli-runner.mjs:10-27`; hosted run still **NOT VERIFIED**. | **VERIFIED CLOSED (local); hosted NOT VERIFIED** |
+| G-3 | CI structure differed from pack's explicit `offline tests + probe/target` steps. | `.github/workflows/ci.yml:21-28` | CLOSED: named `Offline tests`, `Target probe`, `One-command gate`, `Regression exports`, `Regression compare` steps. | **VERIFIED CLOSED (workflow text); hosted NOT VERIFIED** |
+| G-4 | No small inspectable evidence committed. | `.gitignore:2-5`, `results/sample/*`, `docs/build-contract.md:20` | CLOSED: 37 KB sample report/YAML/PNG committed under `results/sample/`, regenerated outputs ignored. | **VERIFIED CLOSED** |
+| G-5 | **Architecture doc not generated via `jeff-explore-code-skill` CodeGraph workflow.** `docs/system-architecture.md:12` records `jeff-explore-code-skill` unavailable; user has now invoked the skill, but `codegraph-codegraph_explore` MCP tool is absent and `codegraph status .` = `Not initialized`. | `docs/system-architecture.md:8-16`, `codegraph status .` | Pack checklist item "generated or updated with jeff-explore-code-skill" remains partially unmet (static inspection + file:line citations were used). | **Partial gap (Medium)** |
+| G-6 | **Reduced reusable prompt/skill set.** Only `prompts/build-poc-from-scratch.md` and `prompts/generate-system-architecture.md` exist; pack has 6 prompts plus a bundled `jeff-poc-from-scratch` skill (45 assets) kept in sync by `scripts/sync_plugin_template.py`. | `prompts/`, `D:/dev/codeflow-demo/prompts/`, `D:/dev/codeflow-demo/plugins/jeff-codeflow-poc-template/skills/jeff-poc-from-scratch/assets/` | Reuse of this specific POC works, but pack-level reusable prompts (`generate-docs.md`, `reuse-poc-template.md`, E2E/video prompts) and plugin bundle are absent. Pack marks plugin bundle optional. | **Optional capability gap (Low)** |
+| G-7 | **No remote / push / hosted CI.** `git remote -v` empty; 3 local commits only. | `git remote -v`, `docs/evidence.md:9-10`, `README.md:40` | Publication and hosted pass claims remain **NOT VERIFIED** (correctly reported as such). | **Environment/authorization gap (Informational)** |
+| G-8 | **Optional evidence layers not implemented** (Level B dashboard + Playwright E2E/Allure, video/GIF, live model/full multi-role workflow, Promptfoo). | `docs/build-contract.md:63-67`, `docs/framework-notes.md:5-14`, `README.md:105-112` | No loss against default Level A scope; explicitly recorded not applicable. Given the linked target is UI automation, adding Level B UI/Allure would be the main optional upgrade. | **Accepted scope omission (not a defect)** |
+| G-9 | **Stack deviation from Python/uv starter.** Node ESM `.mjs` + TypeScript spec + `node:test` replaces `uv run pytest -q`, `evals/*.py`, `src/poc_demo/`. | `docs/build-contract.md:35-48`, `package.json:5-10`, `evals/adapter.mjs:6` | Allowed by contract ("or stack equivalent recorded in docs/build-contract.md"); mapping table present. | **Documented deviation (not a defect)** |
+| G-10 | Broken `pipeline` script (`package.json:12`, `docs/framework-notes.md:17`, `docs/target-state-spec.md:5`) | `src/cli.mjs:1-24` | CLOSED: `src/cli.mjs` implemented; `HUMAN_SIGNOFF=approved npm run pipeline` → `Step 1: 6 cases; Step 2-3: 9/9 passed; Step 4: tests/login.spec.ts solidified` (exit `0`), fails closed under pending sign-off. | **VERIFIED CLOSED** |
+
+## Execution / call flow relevant to gaps
+- Pack target flow (Orca tab): `template/poc-build-prompt.md` → `template/rebuild-from-scratch.md` (Step 0 → phases 0-8) → `evals/adapter.py::make_case_for` → `scripts/run_evals.sh` → `scripts/compare_runs.py` → `docs/evidence.md`/`gate-report.md`/`verification.md`.
+- Current flow (`ai-playwright-demo`): `evals/runner.mjs:12` → `evals/adapter.mjs:6` → `src/cli-runner.mjs:90` → `playwright-cli` → `target_app/server.mjs:115`; `scripts/run_evals.sh` → gate marker; `scripts/compare_runs.mjs` → `src/compare.mjs:1`.
+- CI closure: `.github/workflows/ci.yml` now declares explicit `Offline tests`, `Target probe`, `One-command gate`, and regression steps; `@playwright/cli@0.1.27` is a devDependency installed by `npm ci`.
+
+## Risks
+- **Highest:** G-2 makes the hosted CI skeleton non-reproducible on a clean runner; do not claim hosted pass until fixed and observed.
+- **Medium:** G-1 breaks link-resolution for the retained `template/` entry prompt; G-4 means committed history lacks inspectable evidence; G-5 leaves architecture-generation tooling partially unverified.
+- **Low/informational:** G-3, G-6, G-7, G-8, G-9.
+
+## Migration steps (if closing gaps)
+1. **G-2 (first):** pin `@playwright/cli@0.1.27` in `package.json` devDependencies (or add `npm install -g @playwright/cli@0.1.27` in CI before `playwright-cli install --skills`) and update `docs/runtime-probe.md`/`docs/build-contract.md`; rerun CI skeleton and record observed outcome.
+2. **G-3:** split `.github/workflows/ci.yml` into explicit `offline-tests` and `probe-target` steps/jobs (or keep gate job with named steps for `npm test` and `node scripts/probe_target.mjs`), preserving manual live-smoke skeleton only if live layer is later selected.
+3. **G-1:** either remove `template/poc-build-prompt.md` from the POC root (full pack already outside repo) or annotate it as an external-pack pointer with no relative links and remove the `SKIP_FILES` exception in `scripts/check_markdown.mjs:9`.
+4. **G-4:** commit small inspectable artifacts under `results/sample/` or `assets/` (e.g. `report.md`, `01-login.yml`, `02-products.yml`, small PNGs) while continuing to ignore regenerated `results/final/`; update `.gitignore` and `docs/build-contract.md` retention policy.
+5. **G-5:** if CodeGraph MCP becomes available (or after `codegraph init`), run `codegraph explore` on the linked URL/repo contract and update `docs/system-architecture.md` evidence-availability section; otherwise keep the current **NOT VERIFIED** label.
+6. **G-6 (optional):** copy `generate-docs.md` and `reuse-poc-template.md` into `prompts/` and link them from `README.md`; add a `skills/jeff-poc-from-scratch/` bundle only if adoption of this POC as a template is requested.
+7. **G-8 (optional, requires approval):** select Level B UI + Playwright E2E/Allure, implement real local dashboard and Allure 3 traces/reports, then video/GIF and live model layers only with explicit approval.
+
+## Open decisions
+- Whether to keep `template/poc-build-prompt.md` in the POC root or treat pack docs strictly external (G-1).
+- Whether to commit small evidence files vs. keep all `results/` generated/ignored (G-4).
+- Whether Level B UI/E2E/Allure or reusable plugin bundle is desired (G-6, G-8).
+- Whether a Git remote/push and hosted CI validation are authorized (G-7).
+
+## Required evidence before closing each gap
+- G-2: observed clean-install CI run or at least local verification with `@playwright/cli` declared as devDependency; hosted result stays **NOT VERIFIED** until a real runner run is observed.
+- G-1/G-3/G-4: `node scripts/check_markdown.mjs` exit `0` with no pack-link exception; CI workflow diff + local step dry-run; `git ls-files results assets` showing committed small evidence.
+- G-5: recorded `codegraph explore` output or explicit statement that CodeGraph MCP remains unavailable.
+- G-6/G-7/G-8: explicit user approval plus observed verification for any newly selected layer or hosted run.
+
+## Upstream closure (skill / prompts / docs) — applied 2026-12-30
+
+Per request, the generator pack in `D:/dev/codeflow-demo` was updated so future from-scratch POCs inherit these rules instead of relying on downstream patching:
+
+| Upstream file | Change | Gaps addressed |
+|---|---|---|
+| `plugins/jeff-codeflow-poc-template/skills/jeff-poc-from-scratch/SKILL.md` | Added guardrails: CI-declared/installed external CLIs, explicit CI offline + probe steps, entry-point truth, committed small evidence, pack link resolution; Phase 5 now records CodeGraph MCP/index availability explicitly | G-1, G-2, G-3, G-4, G-5, G-10 |
+| `template/poc-build-prompt.md` | Added CI-reproducibility and entry-point-truth command clauses; strengthened evidence retention (`results/sample/` or `assets/`), pack link resolution, explicit CI steps; added 4 checklist items | G-1, G-2, G-3, G-4, G-10 |
+| `template/rebuild-from-scratch.md` | Phase 2/4/8 exit gates now require declared CLIs, explicit CI steps, resolved entry points, committed small evidence, and resolving pack links | G-2, G-3, G-4, G-10 |
+| `template/template-adoption-guide.md` | §7 CI and §9 audit checklist updated with the same invariants | G-1, G-2, G-3, G-4, G-10 |
+| `template/starter/.gitignore`, `template/starter/results/sample/.gitkeep`, `template/starter/docs/build-contract.md` | Starter now permits committing small `results/sample/` evidence while ignoring regenerated outputs; retention decision recorded | G-4 |
+| `prompts/generate-system-architecture.md` | Architecture prompt Phase 1 step 4 now requires checking CodeGraph MCP tool and `codegraph status` index, marking CodeGraph claims **NOT VERIFIED** when absent | G-5 |
+| `scripts/sync_plugin_template.py` | Fixed Windows CRLF translation in `sync()` (`newline="\n"`), which made `--check` fail on Windows | Pack reproducibility |
+
+**Bundled-skill sync VERIFIED:** `python scripts/sync_plugin_template.py` → `bundled assets are in sync (45 template files + architecture prompt)`; `python scripts/sync_plugin_template.py --check` exit `0`. Targeted pack tests `python -m pytest -q --basetemp=D:/dev/temp/pytest-pack tests/test_docs.py tests/test_manifests.py tests/test_specs.py tests/test_quality.py` → `17 passed`. Full pack suite not runnable here (pre-existing `ModuleNotFoundError: playwright` for `tests/e2e` and `PermissionError` on Windows temp for `tests/test_config.py::test_environment_overrides`).
+
+**Local POC sync applied:** `template/poc-build-prompt.md` updated with external-pack references (no broken links), `prompts/generate-system-architecture.md` clause synced, and `scripts/check_markdown.mjs` pack-link skip exception removed.
+
+## Tier 1 generated-repo closure — applied and verified
+- G-2: `@playwright/cli@0.1.27` added to `package.json` and `package-lock.json`; `src/cli-runner.mjs:10-27` prefers local `node_modules/@playwright/cli/playwright-cli.js`; `./node_modules/.bin/playwright-cli --version` → `0.1.27`.
+- G-10: `src/cli.mjs` created; `HUMAN_SIGNOFF=approved npm run pipeline` → `Step 1: 6 cases; Step 2-3: 9/9 passed; Step 4: tests/login.spec.ts solidified` (exit `0`); default pending sign-off fails closed (`PENDING_HUMAN_SIGNOFF`).
+- G-3: `.github/workflows/ci.yml` now has named `Offline tests`, `Target probe`, `One-command gate`, `Regression exports`, and `Regression compare` steps.
+- G-4: 37 KB small evidence committed under `results/sample/` (`report.json`, `report.md`, `run_export.json`, `evidence/*.yml`, `evidence/*.png`); `.gitignore:2-5` ignores regenerated `results/` outputs except `results/sample/`.
+- G-7/G-8 remain decision-gated; G-5 partial (CodeGraph MCP/index unavailable); G-6 optional.
