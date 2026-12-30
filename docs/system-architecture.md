@@ -23,6 +23,7 @@
 | Level B UI E2E / Allure | VERIFIED | 4 journeys; directory + single-file browser-verified; 9 screenshots + 4 traces |
 | Walkthrough video / GIF | VERIFIED | 330.21s VP9/Opus, 0 black, 16 frames, 8× GIF |
 | Opt-in local Ollama / Promptfoo | VERIFIED | probe 4/4, live workflow PASS, Promptfoo 5/5 (default gate remains model-free) |
+| Opt-in Playwright MCP / local agent | VERIFIED | MCP 5/5; local Ollama agent 3 steps / 8 CLI calls, `report=PASS` |
 
 ### Architecture summary
 A local-first Node 24 ESM pipeline implements the article's four-step workflow deterministically: a templated Skill expands `data/requirement.json` into cases, an adapter seam calls a real `playwright-cli` subprocess against a loopback-only synthetic login→Products app, the execution produces disk-backed YAML snapshots + PNG screenshots and a human-gated JSON/Markdown report, and walked steps are solidified into `@playwright/test` TypeScript spec `tests/login.spec.ts` for 0-Token regression. The AI Agent role is represented by deterministic Skill interpreters in the default gate — no model call occurs.
@@ -197,13 +198,13 @@ flowchart LR
 | One-command gate | `scripts/run_evals.sh` | `RESULTS_DIR=results/final bash scripts/run_evals.sh` | VERIFIED (exact marker) |
 | Regression export/compare | `prepare_regression_demo.mjs`, `compare_runs.mjs` | `node scripts/prepare_regression_demo.mjs`; `node scripts/compare_runs.mjs <a> <b>` | VERIFIED (`1`/`0`) |
 | Solidified E2E regression | `tests/login.spec.ts` | `npx playwright test` | VERIFIED (1 passed) |
-| Markdown validation | `scripts/check_markdown.mjs` | `node scripts/check_markdown.mjs` | VERIFIED (59 files, 0 errors) |
+| Markdown validation | `scripts/check_markdown.mjs` | `node scripts/check_markdown.mjs` | VERIFIED (60 files, 0 errors) |
 | Pipeline entry point | `src/cli.mjs` | `HUMAN_SIGNOFF=approved npm run pipeline` | VERIFIED (6 cases, 9/9, spec solidified) |
 | Hosted CI | `.github/workflows/ci.yml` | GitHub Actions `52665410161` | VERIFIED (1m31s, exact marker) |
 | Promptfoo / video / live model | none (out of scope) | — | not applicable |
 
 ### Installed tools observed
-`node v24.11.1`, `npm 11.6.2`, `playwright-cli 0.1.27`, `@playwright/test 1.66.1`, `allure-playwright 3.17.0`, `allure-commandline 2.46.2`, `ffmpeg-static 5.3.0`, `ffprobe-static 3.1.0`, Chromium, Ollama `0.16.3` (`qwen3-coder:latest`), Promptfoo `0.126.0`, `edge-tts 7.4.3`, `codegraph` CLI (local-only index), Python `3.13.14`. CodeGraph/GitNexus MCP **NOT VERIFIED**.
+`node v24.11.1`, `npm 11.6.2`, `playwright-cli 0.1.27`, `@playwright/test 1.66.1`, `allure-playwright 3.17.0`, `allure-commandline 2.46.2`, `ffmpeg-static 5.3.0`, `ffprobe-static 3.1.0`, `@playwright/mcp 0.0.88`, `@modelcontextprotocol/sdk 1.32.3`, Chromium, Ollama `0.16.3` (`qwen3-coder:latest`), Promptfoo `0.126.0`, `edge-tts 7.4.3`, `codegraph` CLI (local-only index), Python `3.13.14`. CodeGraph/GitNexus MCP **NOT VERIFIED**.
 
 ### Verification gaps
-Hosted CI, Level B UI/E2E/Allure, walkthrough video/GIF, and opt-in local Ollama/Promptfoo are **VERIFIED**; live AI coding agent, Playwright MCP integration, cloud-model calibration, and third-party "80%" benchmark remain **NOT VERIFIED**.
+Hosted CI, Level B UI/E2E/Allure, walkthrough video/GIF, opt-in local Ollama/Promptfoo, opt-in Playwright MCP server, and opt-in local Ollama agent loop are **VERIFIED**; cloud-model calibration, external/production target site, hosted live-model/media CI, third-party "80%" benchmark, and CodeGraph MCP/GitNexus/PR metadata remain **NOT VERIFIED** (external/prohibited/unavailable).

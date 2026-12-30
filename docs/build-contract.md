@@ -1,7 +1,7 @@
 # Build Contract — ai-playwright-demo
 
 - **Type:** local-first POC of "AI + Playwright-cli + Skills driven UI test script generation" four-step pipeline (requirements → cases → CLI execution/report → solidified Playwright Test regression).
-- **Evidence scope (G-8 approved 2026-12-30):** Level A deterministic gate by default, plus real browser execution via `playwright-cli` and `npx playwright test`; hosted CI; **Level B real dashboard UI + Playwright E2E + Allure (directory + single-file + HTTP, browser-verified)**; **live UI/API walkthrough video >300s with burned-in subtitles, TTS narration, and 8× full-video GIF preview**; **opt-in local Ollama live-model path and Promptfoo eval** through a local provider. No cloud keys, no external target site, no secrets or real PII.
+- **Evidence scope (G-8 + final opt-in layers, 2026-12-30):** Level A deterministic gate by default (CLI-only, model-free), plus real browser execution via `playwright-cli` and `npx playwright test`; hosted CI; **Level B real dashboard UI + Playwright E2E + Allure (directory + single-file + HTTP, browser-verified)**; **live UI/API walkthrough video >300s with burned-in subtitles, TTS narration, and 8× full-video GIF preview**; **opt-in local Ollama live-model path and Promptfoo eval** through a local provider; **opt-in local Playwright MCP server path and local Ollama agent loop**. All optional paths are dedicated scripts that never alter the CLI default gate. No cloud keys, no external target site, no secrets or real PII.
 - **Toolchain (observed 2026-12-30):** Node.js `v24.11.1`, npm `11.6.2`, `playwright-cli@0.1.27` (`@playwright/cli` local devDependency in `package.json`, with global fallback), `@playwright/test@1.66.1`, `allure-playwright@3.17.0`, `allure-commandline@2.46.2`, `ffmpeg-static@5.3.0`, `ffprobe-static@3.1.0` (devDependencies, lockfile `package-lock.json`), Ollama `0.16.3` with local `qwen3-coder:latest`, Promptfoo `0.126.0`, `edge-tts 7.4.3`, Chromium from `C:/Users/jeffl/AppData/Local/ms-playwright`. Python `3.13.14` + `uv 0.7.2` present but not required by the default gate.
 - **Data policy:** synthetic fixtures only (`data/fixtures.json`, `data/requirement.json`); no secrets, real PII, production URLs, or real credentials.
 
@@ -76,6 +76,8 @@ No sample-domain strings, fixtures, tools, or docs from the starter remain.
 | `npm run probe:live` | Local Ollama live-model probe | Requires `LIVE_MODE=live`; exits `0` only on response contract + refusal checks |
 | `npm run workflow:live` | Full live-model workflow | Uses real CLI + human gate + model role reports; local only |
 | `npm run promptfoo` | Optional Promptfoo live role eval | `promptfoo eval --no-cache --no-share` via local provider; 0 failures/errors |
+| `npm run probe:mcp` | Opt-in local Playwright MCP probe | Real `@playwright/mcp` stdio server + loopback target; CLI default gate stays fail-closed for `EXECUTION_PATH=mcp` |
+| `HUMAN_SIGNOFF=approved npm run agent:local` | Opt-in local Ollama agent loop | Model selects actions from real CLI snapshots; real CLI executes; human gate and fault guards preserved |
 
 ## Out-of-scope layers (recorded omissions)
 - Evaluator/judge calibration probe (`probe_evaluator`) on cloud models: not applicable — local deterministic checks and local Promptfoo assertions only.

@@ -37,13 +37,14 @@ Full architecture, detailed design, journeys, and tooling inventory: [`docs/syst
 | Regression compare (fault) | `node scripts/compare_runs.mjs results/regression-demo/baseline.json results/regression-demo/faulted.json` | exit `1` (`SC-04 pass_to_fail`) |
 | Regression compare (revert) | `node scripts/compare_runs.mjs results/regression-demo/baseline.json results/regression-demo/reverted.json` | exit `0` (`OK: no regression`) |
 | Four-step pipeline | `HUMAN_SIGNOFF=approved npm run pipeline` | 6 cases; 9/9 scenarios passed; `tests/login.spec.ts` solidified |
-| Markdown validation | `node scripts/check_markdown.mjs` | 59 files, 0 errors |
+| Markdown validation | `node scripts/check_markdown.mjs` | 60 files, 0 errors |
 | Hosted CI | GitHub Actions `52665410161` (`jeff-gitcode/ai-playwright-demo`, master `8562d6a`) | **VERIFIED** — `offline-gate` success in 1m31s; exact `== all demo gates passed ==` in hosted log |
 | Level B UI E2E + Allure | `npm run e2e && npm run allure && npm run verify:allure` | 4/4 journeys pass; Allure directory + single-file browser-verified; 9 screenshots + 4 traces |
 | Walkthrough video + GIF | `npm run video` | **VERIFIED** — 330.21s VP9/Opus, 0 black events, 0 over-slot warnings, 16 frames, GIF 624,053 bytes ([`docs/video-evidence.md`](docs/video-evidence.md)) |
 | Local live model + Promptfoo | `npm run probe:live`; `npm run workflow:live`; `npm run promptfoo` | **VERIFIED** — probe 4/4; workflow `PASS`; Promptfoo 5/5, 0 errors |
+| Opt-in Playwright MCP + local agent | `npm run probe:mcp`; `HUMAN_SIGNOFF=approved npm run agent:local` | **VERIFIED** — MCP 5/5; local Ollama agent 3 steps / 8 CLI calls, `report=PASS` |
 
-Remote: `https://github.com/jeff-gitcode/ai-playwright-demo` (public). Live AI coding agent / Playwright MCP and third-party "80%" benchmark: **NOT VERIFIED**.
+Remote: `https://github.com/jeff-gitcode/ai-playwright-demo` (public). Cloud-model calibration, external target site, and third-party "80%" benchmark: **NOT VERIFIED**.
 
 <img src="assets/user-journey.gif" alt="8x live UI/API walkthrough preview" width="480">
 
@@ -122,8 +123,8 @@ template/poc-build-prompt.md     retained pack entry prompt (full pack outside P
 
 ## Limits, risks, and omitted layers
 
-- **Explicitly not applicable / out of scope:** Playwright MCP server integration (documented alternative only), cloud-model judge/rubric calibration, hosted live-model/media CI execution.
-- **NOT VERIFIED:** external `saucedemo.com`, third-party "80%" speedup benchmark (article Section 07 states none exists; the figure is a course/promotional claim scoped to script generation only), live AI coding agent.
+- **Explicitly not applicable / out of scope:** cloud-model judge/rubric calibration (no cloud keys), hosted live-model/media CI execution (18 GB local model and TTS/media pipeline are local-only by design).
+- **NOT VERIFIED:** external `saucedemo.com` / production accounts (policy forbids), third-party "80%" speedup benchmark (article Section 07 states none exists; promotional claim), CodeGraph MCP / GitNexus / PR review metadata (not exposed in this harness).
 - **Risk:** `playwright-cli` is 0.1.x; command syntax may drift — pinned `0.1.27`, `--help` is authoritative.
 
 ## Reuse / adoption

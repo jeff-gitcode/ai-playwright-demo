@@ -35,8 +35,10 @@ Final line (exact): `== all demo gates passed ==`
 | Live model probe | `npm run probe:live` | 4/4 checks passed |
 | Live workflow | `npm run workflow:live` | 5 roles; `report=PASS` |
 | Promptfoo | `npm run promptfoo` | 5 passed, 0 failed, 0 errors |
+| Playwright MCP | `npm run probe:mcp` | 5/5 checks; real `@playwright/mcp` stdio server |
+| Local Ollama agent | `HUMAN_SIGNOFF=approved npm run agent:local` | 3 steps, 8 real CLI calls, `report=PASS` |
 
-Default gate isolation: `playwright.config.ts:9` `testIgnore: '**/e2e/**'` keeps `npx playwright test` to the single solidified 0-Token spec; Level B uses `playwright.e2e.config.ts`.
+Default gate isolation: `playwright.config.ts:9` `testIgnore: '**/e2e/**'` keeps `npx playwright test` to the single solidified 0-Token spec; Level B uses `playwright.e2e.config.ts`; MCP/agent paths are dedicated opt-in scripts and `requireCliDefaultPath` still fails closed for `EXECUTION_PATH=mcp`.
 
 ## NOT VERIFIED
-Live AI agent / Playwright MCP execution, cloud-model calibration, hosted live-model/media runs, and third-party "80%" benchmark.
+Cloud-model calibration (no keys), hosted live-model/media runs (local-only by design), third-party "80%" benchmark, CodeGraph MCP/GitNexus/PR metadata.

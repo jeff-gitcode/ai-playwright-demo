@@ -42,9 +42,9 @@ Policy in `docs/build-contract.md` and `.gitignore`: commit small inspectable ev
 - Level B: `npm run e2e` → `4 passed (2.8s)`; `npm run allure` → directory + single-file `2,632,425 bytes`; `npm run verify:allure` → `4 passed; screenshots: 9; Playwright traces: 4 (trace.trace confirmed)`.
 - Video: `npm run video` → `330.21s`, `vp9`+`opus`, `0` black events, `-27.6 dB`, `0` over-slot warnings, `16` mid-step frames, `== all video gates passed ==` (`docs/video-evidence.md`).
 - Live/Promptfoo: `npm run probe:live` → `4/4`; `npm run workflow:live` → `roles=5; report=PASS`; `npm run promptfoo` → `5 passed (100%), 0 failed, 0 errors` (`docs/live-model-probe.md`, `docs/promptfoo-eval.md`).
+- Opt-in MCP/local agent: `npm run probe:mcp` → `5/5`; `HUMAN_SIGNOFF=approved npm run agent:local` → `steps=3; tools=8; report=PASS` (`docs/local-agent-and-mcp.md`).
 
 ## NOT VERIFIED
-- Live AI coding agent / Playwright MCP server / cloud-model calibration
-- External `saucedemo.com` or any production site / real accounts
+- Cloud-model calibration (no cloud keys), external `saucedemo.com` / production accounts (policy forbids)
 - Hosted execution of live-model/media layers (local-only by design)
-- Third-party benchmark of the article's "80%" claim
+- Third-party benchmark of the article's "80%" claim; CodeGraph MCP / GitNexus / PR metadata (not exposed here)
