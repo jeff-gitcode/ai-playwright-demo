@@ -13,7 +13,10 @@ export DEMO_FAULT=none
 mkdir -p "$RESULTS_DIR"
 
 echo "== offline tests =="
-npm test
+npm test | tee "$RESULTS_DIR/offline-tests.log"
+PASS_COUNT="$(grep -E '(^#|ℹ) pass [0-9]+' "$RESULTS_DIR/offline-tests.log" | tail -1 | awk '{print $NF}' || true)"
+FAIL_COUNT="$(grep -E '(^#|ℹ) fail [0-9]+' "$RESULTS_DIR/offline-tests.log" | tail -1 | awk '{print $NF}' || true)"
+printf '{"passed":%s,"failed":%s}\n' "${PASS_COUNT:-0}" "${FAIL_COUNT:-0}" > "$RESULTS_DIR/offline-tests.json"
 
 echo "== target probe =="
 node scripts/probe_target.mjs

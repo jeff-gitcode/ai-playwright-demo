@@ -71,7 +71,7 @@ async def main() -> int:
     # Burn SRT with libass while encoding VP9 + Opus (relative paths avoid Windows drive-colon escaping).
     subprocess.run([
         str(FFMPEG), "-y", "-v", "error", "-i", "video-silent.webm", "-i", "audio.opus",
-        "-vf", "subtitles=narration.srt:force_style='FontSize=20,Outline=2,Shadow=1'",
+        "-vf", "subtitles=narration.srt:force_style='FontSize=12,Outline=1,Shadow=0,Alignment=2,MarginV=12'",
         "-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "34", "-deadline", "realtime", "-cpu-used", "5",
         "-c:a", "libopus", "-b:a", "96k", "-shortest", "video.webm",
     ], cwd=str(OUT), check=True)

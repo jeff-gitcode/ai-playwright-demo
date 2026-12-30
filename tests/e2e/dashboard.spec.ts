@@ -1,7 +1,8 @@
 import { test, expect } from '@playwright/test';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 
 const SHOTS = 'results/e2e-screenshots';
+const offline = JSON.parse(readFileSync('results/final/offline-tests.json', 'utf8'));
 
 test.beforeAll(() => mkdirSync(SHOTS, { recursive: true }));
 
@@ -9,7 +10,7 @@ test('UJ-E2E-01 gate overview reads real report and run export via /api/state', 
   await test.step('open dashboard and assert live gate status', async () => {
     await page.goto('/dashboard');
     await expect(page.locator('#gate-status')).toContainText('overall_status: PASS');
-    await expect(page.locator('#overview-table')).toContainText('29 / 29 pass');
+    await expect(page.locator('#overview-table')).toContainText(`${offline.passed} / ${offline.passed + offline.failed} pass`);
     await expect(page.locator('#overview-table')).toContainText('6 / 6 checks');
     await page.screenshot({ path: `${SHOTS}/uj-e2e-01-overview.png`, fullPage: true });
     testInfo.attach('overview screenshot', { path: `${SHOTS}/uj-e2e-01-overview.png`, contentType: 'image/png' });

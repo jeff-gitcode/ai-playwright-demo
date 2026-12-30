@@ -9,6 +9,7 @@ export function dashboardState(resultsDir) {
   };
   const report = readJson('final/report.json');
   const runExport = readJson('final/run_export.json');
+  const offlineTests = readJson('final/offline-tests.json');
   const comparison = (a, b) => {
     const left = readJson(`regression-demo/${a}.json`);
     const right = readJson(`regression-demo/${b}.json`);
@@ -27,6 +28,7 @@ export function dashboardState(resultsDir) {
     generated_from: resultsDir,
     report,
     run_summary: runExport?.summary ?? null,
+    offline_tests: offlineTests,
     regression: {
       faulted: comparison('baseline', 'faulted'),
       reverted: comparison('baseline', 'reverted'),
@@ -142,7 +144,7 @@ async function load() {
   status.textContent = r ? 'overall_status: ' + r.overall_status + ' | human_signoff: ' + (r.human_signoff ?? 'n/a') : 'no report.json';
   status.className = r && r.overall_status === 'PASS' ? 'pass' : 'fail';
   const rows = [
-    ['Offline tests', '29 / 29 pass'],
+    ['Offline tests', state.offline_tests ? state.offline_tests.passed + ' / ' + (state.offline_tests.passed + state.offline_tests.failed) + ' pass' : 'not recorded'],
     ['Target probe', '6 / 6 checks'],
     ['Scenarios passed', state.run_summary ? state.run_summary.passed + ' / ' + (state.run_summary.passed + state.run_summary.failed) : 'n/a'],
     ['Evidence files', String(state.evidence.length)],
