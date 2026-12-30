@@ -42,7 +42,7 @@ for (const step of timeline) {
 // 8x full-video preview outside evidence/, palettegen + paletteuse.
 const gif = run(FFMPEG, [
   '-y', '-v', 'error', '-i', resolve(OUT, 'video.webm'), '-an',
-  '-filter_complex', '[0:v]setpts=PTS/8,fps=2,scale=480:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=2',
+  '-filter_complex', '[0:v]setpts=PTS/8,fps=4,scale=1280:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=2',
   '-loop', '0', GIF,
 ], ROOT);
 if (gif.status !== 0) throw new Error(`GIF generation failed: ${gif.out}`);

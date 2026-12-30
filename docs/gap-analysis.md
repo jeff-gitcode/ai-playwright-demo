@@ -170,5 +170,10 @@ Step 0 docs, specs/plan, UJ/AC/test-matrix, training docs 01-11, config truth (`
 - Adopting 3 Level B prompts raised validated Markdown from 60 to 63 files; refreshed `README.md:40`, `docs/system-architecture.md:201`, and `docs/gap-analysis.md:100`, aligned Round 7 heading with upstream `4fedd28`, and relabelled `docs/gate-report.md:28` "Final tree" → "Last code-bearing tree" (`2bd77fd`; docs-only HEAD `ba07608` → this commit).
 - Per `template/rebuild-from-scratch.md:557`, hosted CI ID stays scoped to the last code-bearing commit (`52718114072`); no ID chase for docs-only commits.
 
+## Round 9 — README GIF size parity with `D:/dev/codeflow-demo` (2026-12-30)
+- **Root cause:** `scripts/verify_video.mjs:45` generated the 8× full-video preview at `480×270`, `2 fps`, `64` colors (83 frames / 41.5s / `624,053` bytes), versus pack `D:/dev/codeflow-demo/assets/journey-evidence-video.gif` at `1280×720`, `4 fps`, `6,716,256` bytes. `README.md:49` also used raw HTML `<img src="assets/user-journey.gif" width="480">`, which `scripts/check_markdown.mjs` did not validate.
+- **Fix:** regenerate GIF from the existing verified `results/journey-video/video.webm` at native `1280×720`, `4 fps`, `128` colors → `165` frames / `41.25s` / `6,513,202` bytes; switch `README.md:49` to portable Markdown `![8x live UI/API walkthrough preview](assets/user-journey.gif)`; extend `scripts/check_markdown.mjs:81-84` to validate local `<img>`/`<iframe>` `src` paths (failing test confirmed on a throwaway broken `<img>` file).
+- **Verification:** `node scripts/verify_video.mjs` → `== all video gates passed ==`; 3 sampled GIF frames visually checked; `node scripts/check_markdown.mjs` → 63 files, 0 errors; default gate unchanged.
+
 ## Remaining NOT VERIFIED (external/prohibited, no local action)
 Cloud-model calibration (no cloud keys authorized), external/production target site and real accounts (policy forbids), third-party "80%" speedup benchmark (article states none exists), CodeGraph MCP / GitNexus / PR review metadata (not exposed in this harness), hosted live-model/media CI (18 GB model + TTS/media not provisioned on hosted runners; local-only by design).

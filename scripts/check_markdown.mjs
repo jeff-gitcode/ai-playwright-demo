@@ -78,8 +78,12 @@ for (const file of files) {
     }
 
     const prose = line.replace(/`[^`]*`/g, '');
-    for (const match of prose.matchAll(/\[[^\]]*\]\(([^)]+)\)/g)) {
-      const target = match[1].replace(/<[^>]+>/g, '').trim();
+    const refs = [...prose.matchAll(/\[[^\]]*\]\(([^)]+)\)/g)].map((m) => m[1]);
+    if (/<(?:img|iframe)\b/i.test(prose)) {
+      for (const m of prose.matchAll(/<(?:img|iframe)\b[^>]*\bsrc=["']([^"']+)["']/gi)) refs.push(m[1]);
+    }
+    for (const ref of refs) {
+      const target = ref.replace(/<[^>]+>/g, '').trim();
       if (!target || /^(https?:|mailto:|agent:|skill:|local:|proc:|git:|issue:|pr:|cfg:|mcp:|omp:|history:|session:|ssh:|data:)/.test(target)) continue;
       const [pathPart] = target.split('#');
       if (!pathPart) continue;

@@ -40,13 +40,13 @@ Full architecture, detailed design, journeys, and tooling inventory: [`docs/syst
 | Markdown validation | `node scripts/check_markdown.mjs` | 63 files, 0 errors |
 | Hosted CI | GitHub Actions `52718114072` (`jeff-gitcode/ai-playwright-demo`, master `2bd77fd`) | **VERIFIED** — `offline-gate` success; exact `== all demo gates passed ==` in hosted log (`52665410161` historical Round 4 run) |
 | Level B UI E2E + Allure | `npm run e2e && npm run allure && npm run verify:allure` | 4/4 journeys pass; Allure directory + single-file browser-verified; 9 screenshots + 4 traces |
-| Walkthrough video + GIF | `npm run video` | **VERIFIED** — 330.21s VP9/Opus, 0 black events, 0 over-slot warnings, 16 frames, GIF 624,053 bytes ([`docs/video-evidence.md`](docs/video-evidence.md)) |
+| Walkthrough video + GIF | `npm run video` | **VERIFIED** — 330.21s VP9/Opus 1280×720, 0 black events, 0 over-slot warnings, 16 frames; 8× GIF 1280×720 / 4 fps / 6,513,202 bytes ([`docs/video-evidence.md`](docs/video-evidence.md)) |
 | Local live model + Promptfoo | `npm run probe:live`; `npm run workflow:live`; `npm run promptfoo` | **VERIFIED** — probe 4/4; workflow `PASS`; Promptfoo 5/5, 0 errors |
 | Opt-in Playwright MCP + local agent | `npm run probe:mcp`; `HUMAN_SIGNOFF=approved npm run agent:local` | **VERIFIED** — MCP 5/5; local Ollama agent 3 steps / 8 CLI calls, `report=PASS` |
 
 Remote: `https://github.com/jeff-gitcode/ai-playwright-demo` (public). Cloud-model calibration, external target site, and third-party "80%" benchmark: **NOT VERIFIED**.
 
-<img src="assets/user-journey.gif" alt="8x live UI/API walkthrough preview" width="480">
+![8x live UI/API walkthrough preview](assets/user-journey.gif)
 
 ## Prerequisites
 

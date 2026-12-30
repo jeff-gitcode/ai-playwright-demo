@@ -10,7 +10,7 @@ Final published video measured on 2026-12-30 from real local surfaces (no CLI fo
 | Mean volume (`volumedetect`) | `-27.6 dB` | PASS |
 | Narration / SRT alignment | `edge-tts` (`en-US-AriaNeural`), `16` cues, `0` over-slot warnings | PASS |
 | Mid-step frames | `16/16` extracted and visually checked against narration | PASS |
-| README preview | `assets/user-journey.gif`, `624,053` bytes, 8× full-video palettegen/paletteuse | PASS |
+| README preview | `assets/user-journey.gif`, `1280×720`, `4 fps`, `165` frames, `41.25s` (8× full-video), `6,513,202` bytes, palettegen/paletteuse | PASS |
 
 - **Command:** `npm run video` → `scripts/record_user_journey_video.mjs` + `scripts/narrate_video.py` + `scripts/verify_video.mjs`; final line `== all video gates passed ==` (exit `0`).
 - **Timeline:** `results/journey-video/journey-timeline.json` (16 steps × 20 s = 330.2 s), derived from the actual step clock; `results/journey-video/narration.srt` derived from that timeline.

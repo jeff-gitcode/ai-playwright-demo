@@ -21,7 +21,7 @@
 | Runtime browser + CLI | VERIFIED | `playwright-cli@0.1.27`, Chromium, `npx playwright test@1.66.1` |
 | Hosted CI | VERIFIED | GitHub Actions `52718114072` on `2bd77fd` success; exact gate marker in hosted log (`52665410161` historical Round 4 run) |
 | Level B UI E2E / Allure | VERIFIED | 4 journeys; directory + single-file browser-verified; 9 screenshots + 4 traces |
-| Walkthrough video / GIF | VERIFIED | 330.21s VP9/Opus, 0 black, 16 frames, 8× GIF |
+| Walkthrough video / GIF | VERIFIED | 330.21s VP9/Opus 1280×720, 0 black, 16 frames, 8× GIF 1280×720 / 4 fps |
 | Opt-in local Ollama / Promptfoo | VERIFIED | probe 4/4, live workflow PASS, Promptfoo 5/5 (default gate remains model-free) |
 | Opt-in Playwright MCP / local agent | VERIFIED | MCP 5/5; local Ollama agent 3 steps / 8 CLI calls, `report=PASS` |
 
