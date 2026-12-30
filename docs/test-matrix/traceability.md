@@ -1,0 +1,16 @@
+# Test Matrix — Requirement → Scenario → Test → Evidence
+
+| FR / AC | Scenario | Offline test(s) | Gate / probe evidence | Status |
+|---|---|---|---|---|
+| FR-01 / AC-01, AC-08 | `SC-01` | `tests/config.test.mjs` (mcp fails closed) | `docs/build-contract.md`, `report.json` | VERIFIED |
+| FR-02 / AC-01 | `SC-02` | `tests/skills.test.mjs` | `.claude/skills/playwright-cli/SKILL.md`, `skills/*/SKILL.md` | VERIFIED |
+| FR-03 / AC-01 | `SC-03` | `tests/requirements.test.mjs` | `data/cases.json`, `UJ-01.md` | VERIFIED |
+| FR-04 / AC-02 | `SC-04` | `tests/cli-runner.test.mjs` | `probe_target.mjs`, `results/final/evidence/01-login.yml`, `02-products.yml`, `03-products.png` | VERIFIED |
+| FR-05 / AC-03 | `SC-04`, `SC-05`, `SC-09` | `tests/faults.test.mjs`, `tests/cli-runner.test.mjs` | `results/regression-demo/faulted.json` (`SC-04 pass_to_fail`) | VERIFIED |
+| FR-06 / AC-04 | `SC-06`, `SC-07` | `tests/report.test.mjs`, `tests/faults.test.mjs` | `results/final/evidence/04-human-gate.yml`, `05-human-gate.png`, `report.json` | VERIFIED |
+| FR-07 / AC-05 | `SC-04`, `SC-06`, `SC-07` | `tests/report.test.mjs` | `results/final/report.json`, `report.md` | VERIFIED |
+| FR-08 / AC-06 | `SC-08` | `tests/solidify.test.mjs` | `tests/login.spec.ts`, `npx playwright test` in gate | VERIFIED |
+| FR-09 / AC-07 | `SC-09` | `tests/requirements.test.mjs` (claim scope), `tests/compare.test.mjs` | `docs/input-requirements.md`, `docs/evidence.md`, compare exits `1`/`0` | VERIFIED |
+| FR-10 / AC-07, AC-08 | all `SC-01..SC-09` | `tests/config.test.mjs`, `tests/compare.test.mjs` | `run_evals.sh` marker, `compare_runs.mjs` exits | VERIFIED |
+
+User-journey coverage: `UJ-01` → `SC-03`; `UJ-02` → `SC-04`, `SC-08`; `UJ-03` → `SC-06`, `SC-07`; `UJ-04` → `SC-05`, `SC-09`, regression compare.

@@ -19,10 +19,10 @@ Probe fixture: local loopback `http://127.0.0.1:4199/` with `<input id="user-nam
 
 | Command | Observed output |
 |---|---|
-| `playwright-cli -s=probe1 open http://127.0.0.1:4199/` | `### Browser probe1 opened`, `### Snapshot r1 - [Snapshot](.playwright-cli\page-...yml)` |
-| `playwright-cli -s=probe1 snapshot --filename=snap.md` | `### Snapshot r1 - [Snapshot](./snap.md)`; content is Markdown accessibility tree with `[ref=eN]` |
+| `playwright-cli -s=probe1 open http://127.0.0.1:4199/` | `### Browser probe1 opened`, `### Snapshot r1 - [Snapshot](.playwright-cli\page-...yml)` (auto YAML snapshot path) |
+| `playwright-cli -s=probe1 snapshot --filename=snap.md` | `### Snapshot r1 - [Snapshot](./snap.md)` (probe output path); content is Markdown accessibility tree with `[ref=eN]` |
 | `playwright-cli -s=probe2 snapshot --filename=snap2.yml` | Content is YAML-like accessibility tree with `[ref=eN]`: `- textbox [ref=e2]`, `- button "Go" [ref=e3]` |
-| `playwright-cli -s=probe1 screenshot --filename=shot.png` | `### Result - [Screenshot of viewport](./shot.png)`; PNG created |
+| `playwright-cli -s=probe1 screenshot --filename=shot.png` | `### Result - [Screenshot of viewport](./shot.png)` (probe output path); PNG created |
 | `playwright-cli -s=probe1 close` | `Browser 'probe1' closed` |
 
 ## Version-specific findings (recorded deviations from article)

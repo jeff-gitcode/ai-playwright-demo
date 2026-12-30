@@ -11,7 +11,7 @@ function frontmatter(text) {
   return match ? match[1] : '';
 }
 
-export function checkScenario(scenario, { config, fixtures, requirement, output, resultPath }) {
+export function checkScenario(scenario, { config, fixtures, requirement, output }) {
   const requireFile = (rel) => existsSync(resolve(REPO_ROOT, rel));
   switch (scenario.id) {
     case 'SC-01': {
