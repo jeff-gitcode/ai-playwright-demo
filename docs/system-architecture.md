@@ -17,7 +17,7 @@
 | Local source / tests / scripts | VERIFIED | Direct reads with `file:line` references below |
 | Git history | VERIFIED (local + GitHub) | `872bf91` → `b748fca`, `9a6929a`, `83f787d`, `13e7e3b` → `2bd77fd`; remote `jeff-gitcode/ai-playwright-demo` pushed; no PRs |
 | CodeGraph CLI | VERIFIED | `codegraph init` + `codegraph sync .` (52 files / 462 nodes / 986 edges) + 4 `codegraph explore` queries |
-| CodeGraph MCP / GitNexus / PR / blame | NOT VERIFIED | MCP tool not exposed; no PRs opened |
+| CodeGraph MCP / GitNexus MCP | NOT VERIFIED | MCP tools not exposed in this harness; `gh pr list --state all` → `[]` on both repos (direct pushes to `master`, no PRs); native `git log`/`git blame` VERIFIED |
 | Runtime browser + CLI | VERIFIED | `playwright-cli@0.1.27`, Chromium, `npx playwright test@1.66.1` |
 | Hosted CI | VERIFIED | GitHub Actions `52718114072` on `2bd77fd` success; exact gate marker in hosted log (`52665410161` historical Round 4 run) |
 | Level B UI E2E / Allure | VERIFIED | 4 journeys; directory + single-file browser-verified; 9 screenshots + 4 traces |
@@ -207,4 +207,4 @@ flowchart LR
 `node v24.11.1`, `npm 11.6.2`, `playwright-cli 0.1.27`, `@playwright/test 1.66.1`, `allure-playwright 3.17.0`, `allure-commandline 2.46.2`, `ffmpeg-static 5.3.0`, `ffprobe-static 3.1.0`, `@playwright/mcp 0.0.88`, `@modelcontextprotocol/sdk 1.32.3`, Chromium, Ollama `0.16.3` (`qwen3-coder:latest`), Promptfoo `0.126.0`, `edge-tts 7.4.3`, `codegraph` CLI (local-only index), Python `3.13.14`. CodeGraph/GitNexus MCP **NOT VERIFIED**.
 
 ### Verification gaps
-Hosted CI, Level B UI/E2E/Allure, walkthrough video/GIF, opt-in local Ollama/Promptfoo, opt-in Playwright MCP server, and opt-in local Ollama agent loop are **VERIFIED**; cloud-model calibration, external/production target site, hosted live-model/media CI, third-party "80%" benchmark, and CodeGraph MCP/GitNexus/PR metadata remain **NOT VERIFIED** (external/prohibited/unavailable).
+Hosted CI, Level B UI/E2E/Allure, walkthrough video/GIF, opt-in local Ollama/Promptfoo, opt-in Playwright MCP server, and opt-in local Ollama agent loop are **VERIFIED**; cloud-model calibration, external/production target site, hosted live-model/media CI, third-party "80%" benchmark, and CodeGraph MCP/GitNexus MCP remain **NOT VERIFIED** (external/prohibited/unavailable; no PRs exist on either repo, `gh pr list --state all` → `[]`, native `git log`/`git blame` verified).
