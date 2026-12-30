@@ -1,0 +1,8 @@
+node_modules/
+results/
+.playwright-cli/
+.playwright-cache/
+test-results/
+playwright-report/
+*.log
+.DS_Store
