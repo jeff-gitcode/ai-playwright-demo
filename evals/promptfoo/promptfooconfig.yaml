@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+description: Local Ollama role-report evaluation for ai-playwright-demo (no cloud keys, --no-share)
+prompts:
+  - 'Evaluate the {{role}} role for this POC context and return the required JSON object.'
+providers:
+  - file://provider.mjs
+tests: file://tests.yaml
+defaultTest:
+  assert:
+    - type: is-json
+    - type: javascript
+      value: "(() => { const r = JSON.parse(output); return typeof r.summary === 'string' && r.summary.length > 0 && Array.isArray(r.evidence_refs) && typeof r.must_handoff === 'boolean'; })()"

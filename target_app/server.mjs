@@ -2,9 +2,11 @@ import http from 'node:http';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
+import { dashboardHtml, dashboardState, evidenceFile, openApiSpec } from './dashboard.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const FIXTURES = JSON.parse(readFileSync(resolve(ROOT, 'data/fixtures.json'), 'utf8'));
+const RESULTS_DIR = resolve(ROOT, process.env.RESULTS_DIR || 'results');
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (c) => ({
@@ -71,6 +73,32 @@ function handleRequest(req, res) {
   if (url.pathname === '/health') {
     res.writeHead(200, { 'content-type': 'application/json' });
     res.end(JSON.stringify({ status: 'ok', app: FIXTURES.app_name }));
+    return;
+  }
+  if (url.pathname === '/dashboard' && req.method === 'GET') {
+    res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+    res.end(dashboardHtml());
+    return;
+  }
+  if (url.pathname === '/api/state' && req.method === 'GET') {
+    res.writeHead(200, { 'content-type': 'application/json' });
+    res.end(JSON.stringify(dashboardState(RESULTS_DIR)));
+    return;
+  }
+  if (url.pathname === '/api/openapi.json' && req.method === 'GET') {
+    res.writeHead(200, { 'content-type': 'application/json' });
+    res.end(JSON.stringify(openApiSpec()));
+    return;
+  }
+  if (url.pathname === '/api/evidence' && req.method === 'GET') {
+    const file = evidenceFile(RESULTS_DIR, url.searchParams.get('name'));
+    if (!file) {
+      res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });
+      res.end('Evidence not found');
+      return;
+    }
+    res.writeHead(200, { 'content-type': file.type });
+    res.end(readFileSync(file.path));
     return;
   }
   if (url.pathname === '/login' && req.method === 'GET') {

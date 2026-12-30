@@ -29,7 +29,7 @@ Full architecture, detailed design, journeys, and tooling inventory: [`docs/syst
 
 | Check | Command | Observed result |
 |---|---|---|
-| Offline tests | `npm test` | 29 tests, 29 pass, 0 fail (464.2ms) |
+| Offline tests | `npm test` | 32 pass, 0 fail, 1 marker-live skipped (472ms) |
 | Target probe | `node scripts/probe_target.mjs` | `target probe: 6/6 checks passed` |
 | Deterministic suite | `node scripts/run_suite.mjs --export results/final/run_export.json` | 9 passed, 0 failed |
 | Solidified regression | `npx playwright test` | 1 passed (1.6s) |
@@ -37,10 +37,15 @@ Full architecture, detailed design, journeys, and tooling inventory: [`docs/syst
 | Regression compare (fault) | `node scripts/compare_runs.mjs results/regression-demo/baseline.json results/regression-demo/faulted.json` | exit `1` (`SC-04 pass_to_fail`) |
 | Regression compare (revert) | `node scripts/compare_runs.mjs results/regression-demo/baseline.json results/regression-demo/reverted.json` | exit `0` (`OK: no regression`) |
 | Four-step pipeline | `HUMAN_SIGNOFF=approved npm run pipeline` | 6 cases; 9/9 scenarios passed; `tests/login.spec.ts` solidified |
-| Markdown validation | `node scripts/check_markdown.mjs` | 50 files, 0 errors |
+| Markdown validation | `node scripts/check_markdown.mjs` | 59 files, 0 errors |
 | Hosted CI | GitHub Actions `52665410161` (`jeff-gitcode/ai-playwright-demo`, master `8562d6a`) | **VERIFIED** — `offline-gate` success in 1m31s; exact `== all demo gates passed ==` in hosted log |
+| Level B UI E2E + Allure | `npm run e2e && npm run allure && npm run verify:allure` | 4/4 journeys pass; Allure directory + single-file browser-verified; 9 screenshots + 4 traces |
+| Walkthrough video + GIF | `npm run video` | **VERIFIED** — 330.21s VP9/Opus, 0 black events, 0 over-slot warnings, 16 frames, GIF 624,053 bytes ([`docs/video-evidence.md`](docs/video-evidence.md)) |
+| Local live model + Promptfoo | `npm run probe:live`; `npm run workflow:live`; `npm run promptfoo` | **VERIFIED** — probe 4/4; workflow `PASS`; Promptfoo 5/5, 0 errors |
 
-Remote: `https://github.com/jeff-gitcode/ai-playwright-demo` (public, HEAD `8562d6a` pushed). Live AI agent / MCP and third-party "80%" benchmark: **NOT VERIFIED**.
+Remote: `https://github.com/jeff-gitcode/ai-playwright-demo` (public). Live AI coding agent / Playwright MCP and third-party "80%" benchmark: **NOT VERIFIED**.
+
+<img src="assets/user-journey.gif" alt="8x live UI/API walkthrough preview" width="480">
 
 ## Prerequisites
 
@@ -95,26 +100,30 @@ All options are read and enforced by `src/config.mjs:30` (supported/rejected tes
 ```text
 .claude/skills/playwright-cli/   official Skill installed by playwright-cli install --skills
 .github/workflows/ci.yml         CI workflow (hosted run VERIFIED: 52665410161)
+assets/user-journey.gif          8x full-video walkthrough preview (committed)
 data/                            synthetic requirement, fixtures, generated cases
 docs/                            Step 0-8 specs, architecture, evidence, training docs 01-11
 evals/                           scenarios, adapter seam, checks, suite runner
-playwright.config.ts             webServer + Playwright Test config
+evals/promptfoo/                 Promptfoo config, tests, local provider
+playwright.config.ts             webServer + solidified Playwright Test config
+playwright.e2e.config.ts         Level B E2E + Allure config
 prompts/                         reusable adoption + architecture prompts
 results/sample/                  committed small inspectable evidence (37 KB)
-results/final/, results/probe-evidence/, results/regression-demo/   regenerated outputs (gitignored)
-scripts/                         gate, probes, regression export/compare, Markdown check
+results/final/, results/allure-*, results/journey-video/, results/live-mode/, results/promptfoo/   regenerated outputs (gitignored)
+scripts/                         gate, probes, regression export/compare, Allure, video, live, Markdown check
 skills/                          project requirement-to-cases and CLI execution SOP Skills
-src/                             config, faults, CLI runner, requirements, report, solidify, compare
-target_app/server.mjs            loopback-only synthetic web app
-tests/*.test.mjs                 29 offline node:test tests
+src/                             config, faults, CLI runner, live-agent, requirements, report, solidify, compare
+target_app/server.mjs, dashboard.mjs  loopback synthetic web app + real Level B dashboard API
+tests/*.test.mjs                 32 offline tests (1 marker-live skipped by default)
 tests/login.spec.ts              solidified Playwright Test regression
+tests/e2e/dashboard.spec.ts      4 Level B browser journeys
 template/poc-build-prompt.md     retained pack entry prompt (full pack outside POC root)
 ```
 
 ## Limits, risks, and omitted layers
 
-- **Explicitly not applicable / out of scope:** Playwright MCP server integration (documented alternative only), live AI coding agent / model-based evaluator / Promptfoo, Level B dashboard + Playwright E2E/Allure, walkthrough video/GIF (`ffmpeg` absent).
-- **NOT VERIFIED:** live model calibration, external `saucedemo.com`, third-party "80%" speedup benchmark (article Section 07 states none exists; the figure is a course/promotional claim scoped to script generation only).
+- **Explicitly not applicable / out of scope:** Playwright MCP server integration (documented alternative only), cloud-model judge/rubric calibration, hosted live-model/media CI execution.
+- **NOT VERIFIED:** external `saucedemo.com`, third-party "80%" speedup benchmark (article Section 07 states none exists; the figure is a course/promotional claim scoped to script generation only), live AI coding agent.
 - **Risk:** `playwright-cli` is 0.1.x; command syntax may drift — pinned `0.1.27`, `--help` is authoritative.
 
 ## Reuse / adoption

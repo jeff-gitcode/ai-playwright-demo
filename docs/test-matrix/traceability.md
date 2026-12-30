@@ -14,3 +14,10 @@
 | FR-10 / AC-07, AC-08 | all `SC-01..SC-09` | `tests/config.test.mjs`, `tests/compare.test.mjs` | `run_evals.sh` marker, `compare_runs.mjs` exits | VERIFIED |
 
 User-journey coverage: `UJ-01` → `SC-03`; `UJ-02` → `SC-04`, `SC-08`; `UJ-03` → `SC-06`, `SC-07`; `UJ-04` → `SC-05`, `SC-09`, regression compare.
+
+## G-8 approved evidence layers
+| Journey | Tests / scripts | Evidence | Status |
+|---|---|---|---|
+| `UJ-05` Level B dashboard + E2E/Allure | `tests/e2e/dashboard.spec.ts`, `npm run e2e`, `npm run allure`, `npm run verify:allure` | `results/allure-report/index.html`, `results/allure-single.html`, 9 screenshots + 4 trace archives | VERIFIED |
+| `UJ-06` Live walkthrough video + GIF | `scripts/record_user_journey_video.mjs`, `scripts/narrate_video.py`, `scripts/verify_video.mjs` | `results/journey-video/video.webm`, `narration.srt`, `journey-timeline.json`, `verification.json`, `assets/user-journey.gif` | VERIFIED |
+| `UJ-07` Opt-in local Ollama + Promptfoo | `tests/live.test.mjs`, `src/live-agent.mjs`, `npm run probe:live`, `npm run workflow:live`, `npm run promptfoo` | `results/live-model-probe.json`, `results/live-mode/live-workflow.json`, `results/promptfoo/eval.json`, `docs/live-model-probe.md`, `docs/promptfoo-eval.md` | VERIFIED |

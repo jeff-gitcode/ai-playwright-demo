@@ -7,7 +7,7 @@ Final line (exact): `== all demo gates passed ==`
 
 | Gate stage | Observed count | Result |
 |---|---|---|
-| `npm test` | 29 tests, 29 pass | PASS |
+| `npm test` | 32 pass, 1 marker-live skipped | PASS |
 | `node scripts/probe_target.mjs` | 6/6 checks | PASS |
 | `node scripts/run_suite.mjs --export results/final/run_export.json` | 9 passed, 0 failed | PASS |
 | `npx playwright test` | 1 passed (2.0s) | PASS |
@@ -26,5 +26,17 @@ Final line (exact): `== all demo gates passed ==`
 - Fix `8562d6a`: append `$PWD/node_modules/.bin` to `$GITHUB_PATH` and run `playwright-cli install-browser chromium` (CLI bundles `playwright-core@1.67.0-alpha-2026-12-17` vs `@playwright/test@1.66.1`).
 - Rerun `52665410161` on `8562d6a`: `offline-gate` **success in 1m31s**, all steps green; hosted log contains exact `== all demo gates passed ==`, `target probe: 6/6 checks passed`, `scenario suite: 9 passed, 0 failed, 0 skipped`, `1 passed (987ms)`, `REGRESSION: 1 scenario(s) regressed`, `OK: no regression`.
 
+## G-8 optional gates (local, VERIFIED)
+| Gate | Command | Observed |
+|---|---|---|
+| Level B UI E2E | `npm run e2e` | 4 passed (2.8s); 9 screenshots + 4 trace archives |
+| Allure directory + single-file | `npm run allure && npm run verify:allure` | `file://` + HTTP verified; 4 passed results, `trace.trace` confirmed |
+| Video + GIF | `npm run video` | 330.21s VP9/Opus, 0 black events, 0 over-slot warnings, `== all video gates passed ==` |
+| Live model probe | `npm run probe:live` | 4/4 checks passed |
+| Live workflow | `npm run workflow:live` | 5 roles; `report=PASS` |
+| Promptfoo | `npm run promptfoo` | 5 passed, 0 failed, 0 errors |
+
+Default gate isolation: `playwright.config.ts:9` `testIgnore: '**/e2e/**'` keeps `npx playwright test` to the single solidified 0-Token spec; Level B uses `playwright.e2e.config.ts`.
+
 ## NOT VERIFIED
-Live AI agent / MCP execution, Level B Allure dashboard, video/GIF, and third-party "80%" benchmark.
+Live AI agent / Playwright MCP execution, cloud-model calibration, hosted live-model/media runs, and third-party "80%" benchmark.

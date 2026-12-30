@@ -15,7 +15,7 @@ Local values below were observed on 2026-12-30 in `D:/dev/ai-playwright-demo`; h
 ## Observed gate and checks
 | Check | Command | Observed result |
 |---|---|---|
-| Offline tests | `npm test` | 29 tests, 29 pass, 0 fail, 449ms (gate run 443ms) |
+| Offline tests | `npm test` | 32 pass, 0 fail, 1 marker-live skipped, 472ms |
 | Target probe | `node scripts/probe_target.mjs` | `target probe: 6/6 checks passed` |
 | Deterministic suite | `node scripts/run_suite.mjs --export results/final/run_export.json` | `9 passed, 0 failed, 0 skipped (fault=none)` |
 | Solidified regression | `npx playwright test` | `1 passed (2.0s)` |
@@ -30,12 +30,21 @@ Local values below were observed on 2026-12-30 in `D:/dev/ai-playwright-demo`; h
 
 ## Generated outputs (ignored under `results/`)
 - `results/final/*`, `results/probe-evidence/*`, `results/regression-demo/*`
+- `results/allure-results/*`, `results/allure-report/*`, `results/allure-single.html`, `results/e2e-screenshots/*`
+- `results/journey-video/*` (silent + narrated `.webm`, `narration.srt`, timeline, frames, verification)
+- `results/live-model-probe.json`, `results/live-mode/*`, `results/promptfoo/*`
 
-Policy in `docs/build-contract.md` and `.gitignore`: commit small inspectable evidence under `results/sample/`, keep regenerated outputs gitignored; `data/cases.json` and `tests/login.spec.ts` are committed deterministic artifacts.
+Committed preview outside `results/`: `assets/user-journey.gif` (624,053 bytes).
+
+Policy in `docs/build-contract.md` and `.gitignore`: commit small inspectable evidence under `results/sample/` plus `assets/user-journey.gif`, keep regenerated outputs gitignored; `data/cases.json` and `tests/login.spec.ts` are committed deterministic artifacts.
+
+## G-8 observed evidence
+- Level B: `npm run e2e` → `4 passed (2.8s)`; `npm run allure` → directory + single-file `2,632,425 bytes`; `npm run verify:allure` → `4 passed; screenshots: 9; Playwright traces: 4 (trace.trace confirmed)`.
+- Video: `npm run video` → `330.21s`, `vp9`+`opus`, `0` black events, `-27.6 dB`, `0` over-slot warnings, `16` mid-step frames, `== all video gates passed ==` (`docs/video-evidence.md`).
+- Live/Promptfoo: `npm run probe:live` → `4/4`; `npm run workflow:live` → `roles=5; report=PASS`; `npm run promptfoo` → `5 passed (100%), 0 failed, 0 errors` (`docs/live-model-probe.md`, `docs/promptfoo-eval.md`).
 
 ## NOT VERIFIED
-- Hosted CI / GitHub Actions execution
-- Live AI coding agent / MCP server / model-based calibration
+- Live AI coding agent / Playwright MCP server / cloud-model calibration
 - External `saucedemo.com` or any production site / real accounts
-- Video/GIF (`ffmpeg` not installed) and Level B dashboard/Allure
+- Hosted execution of live-model/media layers (local-only by design)
 - Third-party benchmark of the article's "80%" claim

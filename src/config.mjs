@@ -1,6 +1,7 @@
 export const ALLOWED_PATHS = Object.freeze(['cli', 'mcp']);
 export const ALLOWED_SIGNOFF = Object.freeze(['pending', 'approved']);
 export const ALLOWED_FAULTS = Object.freeze(['none', 'stale_ref', 'id_change', 'missing_screenshot', 'human_gate_bypass']);
+export const ALLOWED_LIVE_MODES = Object.freeze(['deterministic', 'live']);
 
 export class ConfigError extends Error {
   constructor(message) {
@@ -45,6 +46,14 @@ export function loadConfig(env = process.env) {
   if (!ALLOWED_FAULTS.includes(fault)) {
     throw new ConfigError(`DEMO_FAULT must be one of ${ALLOWED_FAULTS.join(', ')}`);
   }
+  const liveMode = env.LIVE_MODE ?? 'deterministic';
+  if (!ALLOWED_LIVE_MODES.includes(liveMode)) {
+    throw new ConfigError(`LIVE_MODE must be one of ${ALLOWED_LIVE_MODES.join(', ')}`);
+  }
+  const ollamaUrl = env.OLLAMA_URL ?? 'http://127.0.0.1:11434';
+  if (!isLoopbackUrl(ollamaUrl)) {
+    throw new ConfigError(`OLLAMA_URL must be a local http loopback URL, got ${ollamaUrl}`);
+  }
   const resultsDir = env.RESULTS_DIR ?? 'results';
   if (!resultsDir || resultsDir.startsWith('/') || /^[A-Za-z]:/.test(resultsDir)) {
     throw new ConfigError(`RESULTS_DIR must be a relative path, got ${resultsDir}`);
@@ -58,6 +67,9 @@ export function loadConfig(env = process.env) {
     humanSignoff,
     fault,
     cliBin: env.CLI_BIN ?? 'playwright-cli',
+    liveMode,
+    ollamaUrl,
+    ollamaModel: env.OLLAMA_MODEL ?? 'qwen3-coder:latest',
     thresholds: Object.freeze({ regression_tolerance: 0.05 }),
   });
 }

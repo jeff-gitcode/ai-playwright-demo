@@ -3,7 +3,7 @@
 - **Date:** 2026-12-30
 - **Source URL:** https://mp.weixin.qq.com/s/EajgkurRR17jA1j__FGcUw
 - **Source title:** `AI + Playwright-cli + Skills驱动 UI 自动化测试脚本生成提效 80%（附完整流程）`
-- **Repository / commit:** `D:/dev/ai-playwright-demo`, HEAD `8562d6a` at final inspection (clean tracked tree; remote `origin https://github.com/jeff-gitcode/ai-playwright-demo`)
+- **Repository / commit:** `D:/dev/ai-playwright-demo` (remote `origin https://github.com/jeff-gitcode/ai-playwright-demo`); final G-8 implementation pending commit
 - **Scope:** full Parts I–IV
 - **Method:** `jeff-explore-code-skill` invoked with `codegraph` CLI fallback (CodeGraph **MCP** tool `codegraph_explore` not exposed in this harness): `codegraph init --local-only -y .` → indexed 33 files, 225 nodes, 498 edges (0.76 MB); `codegraph explore "runSuite makeCaseFor cliCommand human gate signoff" -p .` → call path `runSuite (evals/runner.mjs:12)` → `makeCaseFor (evals/adapter.mjs:6)` → `runHumanGateJourney (src/cli-runner.mjs:189)` → `cliCommand (src/cli-runner.mjs:29)` and blast-radius callers/tests; `codegraph explore "writeCases solidifySpec buildReport startServer" -p .` → 16 symbols across 3 files with callers/tests. Combined with targeted static reads and observed local runs; GitNexus/PR/blame **NOT VERIFIED**.
 - **Evidence availability:** source article VERIFIED via direct HTML fetch (initial `read` hit WeChat captcha); local runtime + CodeGraph CLI index + hosted CI (`52665410161`) VERIFIED; live AI agent / MCP NOT VERIFIED.
@@ -20,7 +20,9 @@
 | CodeGraph MCP / GitNexus / PR / blame | NOT VERIFIED | MCP tool not exposed; single local repo, no PRs |
 | Runtime browser + CLI | VERIFIED | `playwright-cli@0.1.27`, Chromium, `npx playwright test@1.66.1` |
 | Hosted CI | VERIFIED | GitHub Actions `52665410161` success in 1m31s; exact gate marker in hosted log |
-| Live model | NOT VERIFIED | No model runtime in default gate |
+| Level B UI E2E / Allure | VERIFIED | 4 journeys; directory + single-file browser-verified; 9 screenshots + 4 traces |
+| Walkthrough video / GIF | VERIFIED | 330.21s VP9/Opus, 0 black, 16 frames, 8× GIF |
+| Opt-in local Ollama / Promptfoo | VERIFIED | probe 4/4, live workflow PASS, Promptfoo 5/5 (default gate remains model-free) |
 
 ### Architecture summary
 A local-first Node 24 ESM pipeline implements the article's four-step workflow deterministically: a templated Skill expands `data/requirement.json` into cases, an adapter seam calls a real `playwright-cli` subprocess against a loopback-only synthetic login→Products app, the execution produces disk-backed YAML snapshots + PNG screenshots and a human-gated JSON/Markdown report, and walked steps are solidified into `@playwright/test` TypeScript spec `tests/login.spec.ts` for 0-Token regression. The AI Agent role is represented by deterministic Skill interpreters in the default gate — no model call occurs.
@@ -64,7 +66,7 @@ flowchart LR
 | `scripts/run_evals.sh` | One-command gate | final marker line `== all demo gates passed ==` |
 | `scripts/probe_target.mjs` | Readiness probe (6 checks) | top-level script |
 | `scripts/prepare_regression_demo.mjs`, `scripts/compare_runs.mjs` | Baseline/faulted/reverted exports + compare | top-level scripts |
-| `tests/*.test.mjs`, `tests/login.spec.ts` | 29 offline tests + 1 solidified browser spec | `tests/login.spec.ts:7` |
+| `tests/*.test.mjs`, `tests/login.spec.ts`, `tests/e2e/dashboard.spec.ts` | 32 offline tests (1 marker-live skipped), 1 solidified 0-Token spec, 4 Level B journeys | `tests/login.spec.ts:7`, `tests/e2e/dashboard.spec.ts:8` |
 
 ### Entry points and call flow
 | Entry point | Chain |
@@ -116,7 +118,7 @@ sequenceDiagram
 - Ports: loopback `127.0.0.1:4173` (`TARGET_PORT`), `playwright.config.ts` webServer reuses an existing server.
 
 ### Tests, probes, and verification evidence
-- 29 offline `node:test` tests (`npm test`, 0.44s observed), 6 target probe checks, 9 deterministic scenarios, 1 solidified Playwright test, compare exits `1` faulted / `0` reverted. Exact observed outputs in `docs/verification.md`.
+- 32 offline `node:test` tests (`npm test`, 472ms, 1 marker-live skipped), 6 target probe checks, 9 deterministic scenarios, 1 solidified Playwright test, compare exits `1` faulted / `0` reverted; Level B 4 E2E + Allure, 330.21s video, live model probe 4/4, Promptfoo 5/5. Exact observed outputs in `docs/verification.md`.
 
 ### Git history context
 - `872bf91` baseline, `b748fca` phases 0-4, `9a6929a` phases 5-8 evidence, `83f787d` Tier 1 gap closure, `13e7e3b` committed sample PNG evidence; upstream pack `059c09e` + follow-up CodeGraph-fallback clause. No remotes, branches beyond local default, tags, PRs, or blame review performed (not applicable / NOT VERIFIED).
@@ -195,13 +197,13 @@ flowchart LR
 | One-command gate | `scripts/run_evals.sh` | `RESULTS_DIR=results/final bash scripts/run_evals.sh` | VERIFIED (exact marker) |
 | Regression export/compare | `prepare_regression_demo.mjs`, `compare_runs.mjs` | `node scripts/prepare_regression_demo.mjs`; `node scripts/compare_runs.mjs <a> <b>` | VERIFIED (`1`/`0`) |
 | Solidified E2E regression | `tests/login.spec.ts` | `npx playwright test` | VERIFIED (1 passed) |
-| Markdown validation | `scripts/check_markdown.mjs` | `node scripts/check_markdown.mjs` | VERIFIED (50 files, 0 errors) |
+| Markdown validation | `scripts/check_markdown.mjs` | `node scripts/check_markdown.mjs` | VERIFIED (59 files, 0 errors) |
 | Pipeline entry point | `src/cli.mjs` | `HUMAN_SIGNOFF=approved npm run pipeline` | VERIFIED (6 cases, 9/9, spec solidified) |
 | Hosted CI | `.github/workflows/ci.yml` | GitHub Actions `52665410161` | VERIFIED (1m31s, exact marker) |
 | Promptfoo / video / live model | none (out of scope) | — | not applicable |
 
 ### Installed tools observed
-`node v24.11.1`, `npm 11.6.2`, `playwright-cli 0.1.27` (local devDependency + global), `@playwright/test 1.66.1`, Chromium (`ms-playwright` cache), `codegraph` CLI (local-only index), `uv 0.7.2` + Python `3.13.14` (unused), `ffmpeg` **absent**. CodeGraph/GitNexus MCP **NOT VERIFIED**.
+`node v24.11.1`, `npm 11.6.2`, `playwright-cli 0.1.27`, `@playwright/test 1.66.1`, `allure-playwright 3.17.0`, `allure-commandline 2.46.2`, `ffmpeg-static 5.3.0`, `ffprobe-static 3.1.0`, Chromium, Ollama `0.16.3` (`qwen3-coder:latest`), Promptfoo `0.126.0`, `edge-tts 7.4.3`, `codegraph` CLI (local-only index), Python `3.13.14`. CodeGraph/GitNexus MCP **NOT VERIFIED**.
 
 ### Verification gaps
-Live AI agent execution, Playwright MCP integration, video/GIF, and third-party "80%" benchmark remain **NOT VERIFIED** and are explicitly out of scope; hosted CI is VERIFIED.
+Hosted CI, Level B UI/E2E/Allure, walkthrough video/GIF, and opt-in local Ollama/Promptfoo are **VERIFIED**; live AI coding agent, Playwright MCP integration, cloud-model calibration, and third-party "80%" benchmark remain **NOT VERIFIED**.

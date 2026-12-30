@@ -5,6 +5,8 @@ const port = Number(process.env.TARGET_PORT ?? 4173);
 export default defineConfig({
   testDir: './tests',
   testMatch: '**/*.spec.ts',
+  // Keep the deterministic 0-Token gate limited to solidified regression; Level B journeys use playwright.e2e.config.ts.
+  testIgnore: '**/e2e/**',
   use: {
     baseURL: `http://127.0.0.1:${port}`,
     trace: 'retain-on-failure',
