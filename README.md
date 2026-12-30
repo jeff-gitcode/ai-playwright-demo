@@ -37,7 +37,7 @@ Full architecture, detailed design, journeys, and tooling inventory: [`docs/syst
 | Regression compare (fault) | `node scripts/compare_runs.mjs results/regression-demo/baseline.json results/regression-demo/faulted.json` | exit `1` (`SC-04 pass_to_fail`) |
 | Regression compare (revert) | `node scripts/compare_runs.mjs results/regression-demo/baseline.json results/regression-demo/reverted.json` | exit `0` (`OK: no regression`) |
 | Four-step pipeline | `HUMAN_SIGNOFF=approved npm run pipeline` | 6 cases; 9/9 scenarios passed; `tests/login.spec.ts` solidified |
-| Markdown validation | `node scripts/check_markdown.mjs` | 60 files, 0 errors |
+| Markdown validation | `node scripts/check_markdown.mjs` | 63 files, 0 errors |
 | Hosted CI | GitHub Actions `52718114072` (`jeff-gitcode/ai-playwright-demo`, master `2bd77fd`) | **VERIFIED** — `offline-gate` success; exact `== all demo gates passed ==` in hosted log (`52665410161` historical Round 4 run) |
 | Level B UI E2E + Allure | `npm run e2e && npm run allure && npm run verify:allure` | 4/4 journeys pass; Allure directory + single-file browser-verified; 9 screenshots + 4 traces |
 | Walkthrough video + GIF | `npm run video` | **VERIFIED** — 330.21s VP9/Opus, 0 black events, 0 over-slot warnings, 16 frames, GIF 624,053 bytes ([`docs/video-evidence.md`](docs/video-evidence.md)) |

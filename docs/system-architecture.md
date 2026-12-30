@@ -198,7 +198,7 @@ flowchart LR
 | One-command gate | `scripts/run_evals.sh` | `RESULTS_DIR=results/final bash scripts/run_evals.sh` | VERIFIED (exact marker) |
 | Regression export/compare | `prepare_regression_demo.mjs`, `compare_runs.mjs` | `node scripts/prepare_regression_demo.mjs`; `node scripts/compare_runs.mjs <a> <b>` | VERIFIED (`1`/`0`) |
 | Solidified E2E regression | `tests/login.spec.ts` | `npx playwright test` | VERIFIED (1 passed) |
-| Markdown validation | `scripts/check_markdown.mjs` | `node scripts/check_markdown.mjs` | VERIFIED (60 files, 0 errors) |
+| Markdown validation | `scripts/check_markdown.mjs` | `node scripts/check_markdown.mjs` | VERIFIED (63 files, 0 errors) |
 | Pipeline entry point | `src/cli.mjs` | `HUMAN_SIGNOFF=approved npm run pipeline` | VERIFIED (6 cases, 9/9, spec solidified) |
 | Hosted CI | `.github/workflows/ci.yml` | GitHub Actions `52718114072` (`2bd77fd`) | VERIFIED (exact marker; `52665410161` historical Round 4) |
 | Opt-in layers | `playwright.e2e.config.ts`, `scripts/record_user_journey_video.mjs`, `scripts/probe_live_model.mjs`, `evals/promptfoo/`, `scripts/probe_mcp.mjs`, `scripts/run_local_agent.mjs` | `npm run verify:e2e`, `npm run video`, `npm run probe:live`, `npm run promptfoo`, `npm run probe:mcp`, `npm run agent:local` | VERIFIED (default gate isolated) |

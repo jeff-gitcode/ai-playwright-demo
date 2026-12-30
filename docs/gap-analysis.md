@@ -97,7 +97,7 @@ Per request, the generator pack in `D:/dev/codeflow-demo` was updated so future 
 ## Final gap status
 | Gap | Status | Evidence |
 |---|---|---|
-| G-1, G-2, G-3, G-4, G-10 | CLOSED | Tier 1 verification above; Markdown 48 files, 0 errors |
+| G-1, G-2, G-3, G-4, G-10 | CLOSED | Tier 1 verification above; final Markdown 63 files, 0 errors |
 | G-5 | CLOSED (CLI synced) / NOT VERIFIED (MCP, GitNexus, PR, blame) | `codegraph init` + `codegraph sync .` (52 files / 462 nodes / 986 edges) + 4 explore queries; `docs/system-architecture.md` refreshed |
 | G-6 | CLOSED | 7 reusable prompts adopted and linked from `README.md:132` |
 | G-7 | CLOSED (Round 4) | Remote pushed; final hosted CI `52718114072` on `2bd77fd` success with exact `== all demo gates passed ==` (`52665410161` historical Round 4 run) |
@@ -109,6 +109,7 @@ Per request, the generator pack in `D:/dev/codeflow-demo` was updated so future 
 | G-16 | CLOSED (Round 7) | Final hosted ID `52718114072` / HEAD `2bd77fd` propagated across 7 current-status locations; earlier runs labelled historical |
 | G-17 | CLOSED (Round 7) | 3 Level B pack prompts adopted into `prompts/` (7/7 parity) and linked from `README.md:132` |
 | G-18 | CLOSED (Round 7) | Upstream `1726e4f` + `3b69e0f` freshness rules encoded; Round 7 note added here |
+| G-19 | CLOSED (Round 8) | Post-adoption Markdown count (63) and last-code-bearing wording refreshed across 5 lines |
 
 ## Round 2 — fresh gap investigation vs `D:/dev/codeflow-demo` (2026-12-30)
 
@@ -156,14 +157,18 @@ Step 0 docs, specs/plan, UJ/AC/test-matrix, training docs 01-11, config truth (`
 - **Playwright MCP:** `src/mcp-runner.mjs` + `scripts/probe_mcp.mjs` use real `@playwright/mcp@0.0.88` over stdio via `@modelcontextprotocol/sdk@1.32.3` with shared `findRefByRoleName`, `assertFreshRef`, `applyFault`, and `isPolicyRefusal`; `npm run probe:mcp` → `5/5 checks passed` (2 snapshots + 1 screenshot under `results/mcp-probe/evidence/`).
 - **Local agent loop:** `scripts/run_local_agent.mjs` has Ollama `qwen3-coder:latest` choose actions from real CLI snapshots with completed-action state; real `playwright-cli` executes every action, `HUMAN_SIGNOFF=approved` + `buildReport` enforced; observed `steps=3; tools=8; report=PASS` (`results/local-agent/workflow.json`).
 - **Upstream:** `plugins/.../SKILL.md:26` now requires optional MCP/local-agent paths to be dedicated opt-in scripts sharing ref-freshness, policy-refusal, human-gate, and fault guards.
-- **Final Markdown:** 60 files, 0 errors; default gate still `== all demo gates passed ==`; hosted CI `52718114072` success (`52715378292` was the earlier G-8 run).
+- **Round 6 Markdown snapshot:** 60 files, 0 errors; default gate still `== all demo gates passed ==`; hosted CI `52718114072` success (`52715378292` was the earlier G-8 run). Current count is 63 files after Round 7 prompt adoption.
 
-## Round 7 — freshness gaps G-15..G-18 vs `D:/dev/codeflow-demo` `3b69e0f` (2026-12-30)
+## Round 7 — freshness gaps G-15..G-18 vs `D:/dev/codeflow-demo` `4fedd28` (2026-12-30)
 - **Scope:** fresh `jeff-explore-code-skill` investigation of `ai-playwright-demo` `2bd77fd` vs pack `1726e4f` → `3b69e0f`. All functional/contract gaps remained closed; Round 2 parity rows above are historical (`545a523` / `e1ec2b4`) and superseded by this round.
 - **G-15 (CodeGraph + architecture stale):** `codegraph explore "probeMcp runLocalAgent recordUserJourneyVideo"` reported *"Not in the index"* on the old 33/225/498 index. `codegraph sync .` synced 23 files (+19, ~4) → **52 files / 462 nodes / 986 edges / 1.39 MB**; `runMcpLoginJourney (src/mcp-runner.mjs:14)` and `buildReport (src/report.mjs:6)` (9 callers) confirmed. `docs/system-architecture.md` refreshed at lines 6, 8-9, 18-22, 125, 130-131, 203-204; stale "no remote", `13e7e3b`, and "MCP not implemented" claims removed.
 - **G-16 (status drift):** final hosted CI `52718114072` on `2bd77fd` propagated to `README.md:41,103`, `docs/build-contract.md:22,84`, `docs/evidence.md:3,8`, `docs/verification.md:27`, `docs/10-limits.md:6`, `docs/gate-report.md:28`, `docs/gap-analysis.md` status; `52665410161` explicitly labelled historical Round 4 evidence.
 - **G-17 (prompt parity):** adopted `generate-user-journey-e2e-plan.md`, `implement-user-journey-e2e-playwright.md`, `record-user-journey-video-evidence.md` from pack `prompts/` (7/7 parity, no broken links) and linked from `README.md:132`.
 - **G-18 (upstream encoding):** pack `1726e4f` audit item + final-checklist reason rule acknowledged; upstream `3b69e0f` → `4fedd28` adds `codegraph sync`, current HEAD/remote, hosted CI run ID for the last code-bearing commit, and prompt-inventory parity checks to `template/template-adoption-guide.md:261` and `template/rebuild-from-scratch.md:557`; bundled assets synced.
+
+## Round 8 — G-19 post-adoption doc count/wording refresh (2026-12-30)
+- Adopting 3 Level B prompts raised validated Markdown from 60 to 63 files; refreshed `README.md:40`, `docs/system-architecture.md:201`, and `docs/gap-analysis.md:100`, aligned Round 7 heading with upstream `4fedd28`, and relabelled `docs/gate-report.md:28` "Final tree" → "Last code-bearing tree" (`2bd77fd`; docs-only HEAD `ba07608` → this commit).
+- Per `template/rebuild-from-scratch.md:557`, hosted CI ID stays scoped to the last code-bearing commit (`52718114072`); no ID chase for docs-only commits.
 
 ## Remaining NOT VERIFIED (external/prohibited, no local action)
 Cloud-model calibration (no cloud keys authorized), external/production target site and real accounts (policy forbids), third-party "80%" speedup benchmark (article states none exists), CodeGraph MCP / GitNexus / PR review metadata (not exposed in this harness), hosted live-model/media CI (18 GB model + TTS/media not provisioned on hosted runners; local-only by design).
