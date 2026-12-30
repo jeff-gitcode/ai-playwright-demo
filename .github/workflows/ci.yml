@@ -15,8 +15,11 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
+      - name: Expose local playwright-cli on PATH
+        run: echo "$PWD/node_modules/.bin" >> "$GITHUB_PATH"
       - run: playwright-cli --version
       - run: playwright-cli install --skills
+      - run: playwright-cli install-browser chromium
       - run: npx playwright install chromium
       - name: Offline tests
         run: npm test
