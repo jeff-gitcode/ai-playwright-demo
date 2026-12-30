@@ -5,7 +5,7 @@ Use this prompt with `jeff-explore-code-skill` to generate or update `docs/syste
 - **Skill:** `jeff-explore-code-skill` — explore the repository as a senior engineer; use available code intelligence before broad searches; combine static structure with Git history, blame, commits, and pull requests; distinguish direct evidence from inference.
 - **Input:** one or more URLs to a repository, specification/documentation page, folder, pull request, or source file, plus optional local checkout, scope, and output path.
 - **Output:** `docs/system-architecture.md` (or the requested path), grounded in the supplied URL and observed repository/specification evidence.
-- **Companion documents:** `template/rebuild-from-scratch.md` (build contract, phase gates, evidence rules) and `template/template-adoption-guide.md` (layer selection, audit checks), available in the external POC template pack at `D:/dev/codeflow-demo`; local equivalents here are [`docs/build-contract.md`](../docs/build-contract.md) and [`docs/framework-notes.md`](../docs/framework-notes.md).
+- **Companion documents:** `D:/dev/codeflow-demo/template/rebuild-from-scratch.md` (build contract, phase gates, evidence rules) and `D:/dev/codeflow-demo/template/template-adoption-guide.md` (layer selection, audit checks); local equivalents here are [`docs/build-contract.md`](../docs/build-contract.md) and [`docs/framework-notes.md`](../docs/framework-notes.md).
 - **Evidence labels:** observed results are **VERIFIED**; unexecuted, unavailable, hosted-only, or inferred claims are **NOT VERIFIED** or labelled as inference.
 
 ## Required inputs
@@ -44,7 +44,7 @@ PHASE 1 — RESOLVE SOURCE AND EVIDENCE
 3. If the URL points to a repository and no local checkout exists, clone or fetch it
    into a temporary/user-level path; do not modify the source repository. If access is
    blocked or incomplete, record the blocker and stop the affected sections; do not invent.
-4. Check availability of CodeGraph/GitNexus, PR metadata, blame, and Git history, including whether the CodeGraph MCP tool is exposed and whether a local index exists (`codegraph status`). If unavailable, use targeted searches and direct reads; report the exact tool/index limitation and mark CodeGraph-dependent claims **NOT VERIFIED**.
+4. Check availability of CodeGraph/GitNexus, PR metadata, blame, and Git history, including whether the `codegraph_explore` MCP tool is exposed and whether a local index exists (`codegraph status`). If the MCP tool is absent but the `codegraph` CLI is installed, initialize a local-only index (`codegraph init --local-only -y <repo>`) and run `codegraph explore "<query>" -p <repo>` to ground call paths and dependencies, recording the observed output. If neither is available, use targeted searches and direct reads; report the exact tool/index limitation and mark CodeGraph-dependent claims **NOT VERIFIED**.
 
 PHASE 2 — INVESTIGATE WITH jeff-explore-code-skill
 1. Identify entry points, runtime surfaces, major functions/classes, dependencies,

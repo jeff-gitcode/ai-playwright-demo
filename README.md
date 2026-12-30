@@ -118,7 +118,7 @@ template/poc-build-prompt.md     retained pack entry prompt (full pack outside P
 
 ## Reuse / adoption
 
-Copy [`prompts/build-poc-from-scratch.md`](prompts/build-poc-from-scratch.md) and follow the steps there; architecture generation prompt in [`prompts/generate-system-architecture.md`](prompts/generate-system-architecture.md). Lessons and environment notes: [`docs/lessons-learned.md`](docs/lessons-learned.md), [`docs/experience.md`](docs/experience.md).
+Copy [`prompts/build-poc-from-scratch.md`](prompts/build-poc-from-scratch.md) and follow the steps there; companion prompts: [`generate-system-architecture.md`](prompts/generate-system-architecture.md), [`generate-docs.md`](prompts/generate-docs.md), [`reuse-poc-template.md`](prompts/reuse-poc-template.md). Lessons and environment notes: [`docs/lessons-learned.md`](docs/lessons-learned.md), [`docs/experience.md`](docs/experience.md).
 
 ## Evidence and documentation index
 

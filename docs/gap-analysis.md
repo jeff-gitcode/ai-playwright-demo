@@ -88,4 +88,17 @@ Per request, the generator pack in `D:/dev/codeflow-demo` was updated so future 
 - G-10: `src/cli.mjs` created; `HUMAN_SIGNOFF=approved npm run pipeline` → `Step 1: 6 cases; Step 2-3: 9/9 passed; Step 4: tests/login.spec.ts solidified` (exit `0`); default pending sign-off fails closed (`PENDING_HUMAN_SIGNOFF`).
 - G-3: `.github/workflows/ci.yml` now has named `Offline tests`, `Target probe`, `One-command gate`, `Regression exports`, and `Regression compare` steps.
 - G-4: 37 KB small evidence committed under `results/sample/` (`report.json`, `report.md`, `run_export.json`, `evidence/*.yml`, `evidence/*.png`); `.gitignore:2-5` ignores regenerated `results/` outputs except `results/sample/`.
-- G-7/G-8 remain decision-gated; G-5 partial (CodeGraph MCP/index unavailable); G-6 optional.
+
+## Tier 2 documentation/prompt closure — applied and verified
+- G-5: `codegraph init --local-only -y .` → 33 files, 225 nodes, 498 edges (0.76 MB); two `codegraph explore` queries grounded `runSuite → makeCaseFor → runHumanGateJourney → cliCommand` and `writeCases / solidifySpec / buildReport / startServer` blast radius with callers/tests. `docs/system-architecture.md` updated with observed CodeGraph CLI evidence and current commit `13e7e3b`; CodeGraph **MCP**, GitNexus, PR and blame remain **NOT VERIFIED**.
+- G-6: adopted `prompts/generate-docs.md`, `prompts/reuse-poc-template.md`, and synced `prompts/generate-system-architecture.md` from the pack; README links all four reusable prompts.
+- Upstream pack follow-up: `plugins/.../jeff-poc-from-scratch/SKILL.md` and `prompts/generate-system-architecture.md` now prescribe the `codegraph init --local-only -y <repo>` + `codegraph explore` CLI fallback when the MCP tool is absent; bundled assets synced (`45 template files + architecture prompt`), targeted pack tests `17 passed`.
+
+## Final gap status
+| Gap | Status | Evidence |
+|---|---|---|
+| G-1, G-2, G-3, G-4, G-10 | CLOSED | Tier 1 verification above; Markdown 48 files, 0 errors |
+| G-5 | CLOSED (CLI) / NOT VERIFIED (MCP, GitNexus, PR, blame) | `codegraph` CLI index + two explore queries; `docs/system-architecture.md` |
+| G-6 | CLOSED | 4 reusable prompts adopted and linked |
+| G-7 | OPEN — decision-gated | No Git remote, push, or hosted CI run |
+| G-8 | OUT OF SCOPE — decision-gated | Level B UI/Allure, video/GIF, live model/Promptfoo not approved |
