@@ -19,7 +19,7 @@ All values below were observed locally on 2026-12-30 in `D:/dev/ai-playwright-de
 | Target probe | `node scripts/probe_target.mjs` | `target probe: 6/6 checks passed` |
 | Deterministic suite | `node scripts/run_suite.mjs --export results/final/run_export.json` | `9 passed, 0 failed, 0 skipped (fault=none)` |
 | Solidified regression | `npx playwright test` | `1 passed (2.0s)` |
-| One-command gate | `RESULTS_DIR=results/final bash scripts/run_evals.sh` | exit `0`, final line `== all demo gates passed ==` (~19.8s) |
+| One-command gate | `RESULTS_DIR=results/final bash scripts/run_evals.sh` | exit `0`, final line `== all demo gates passed ==` (18.935s final observed) |
 | Regression export | `node scripts/prepare_regression_demo.mjs` | baseline 9/0, faulted 8/1 (`stale_ref`), reverted 9/0 |
 | Compare faulted | `node scripts/compare_runs.mjs results/regression-demo/baseline.json results/regression-demo/faulted.json` | `REGRESSION: 1 scenario(s) regressed`, SC-04 `pass_to_fail`, exit `1` |
 | Compare reverted | `node scripts/compare_runs.mjs results/regression-demo/baseline.json results/regression-demo/reverted.json` | `OK: no regression`, exit `0` |

@@ -102,3 +102,33 @@ Per request, the generator pack in `D:/dev/codeflow-demo` was updated so future 
 | G-6 | CLOSED | 4 reusable prompts adopted and linked |
 | G-7 | OPEN — decision-gated | No Git remote, push, or hosted CI run |
 | G-8 | OUT OF SCOPE — decision-gated | Level B UI/Allure, video/GIF, live model/Promptfoo not approved |
+| G-11 | CLOSED (Round 3) | Both slash commands rewritten with external-pack location; upstream command + `SKILL.md` guardrail updated |
+| G-12 | CLOSED (Round 3) | `docs/build-contract.md:5` and `docs/evidence.md:22` refreshed |
+
+## Round 2 — fresh gap investigation vs `D:/dev/codeflow-demo` (2026-12-30)
+
+- **Scope:** current repo `D:/dev/ai-playwright-demo` HEAD `545a523` (clean, no remotes) vs pack `D:/dev/codeflow-demo` HEAD `e1ec2b4` (clean, `origin https://github.com/jeff-gitcode/codeflow-demo.git`).
+- **Evidence availability:** CodeGraph CLI index VERIFIED (`33 files / 225 nodes / 498 edges / 0.76 MB`; `codegraph status .`); 3 `codegraph explore` queries grounded call paths and blast radius; native Git log/blame VERIFIED on both repos; `gh pr list` → `no git remotes found` locally and empty output on pack; CodeGraph **MCP** tool, GitNexus, PR review, and hosted CI **NOT VERIFIED**.
+- **Call-chain evidence (CodeGraph CLI):** `runSuite (evals/runner.mjs:12)` → `makeCaseFor (evals/adapter.mjs:6)` → `runHumanGateJourney (src/cli-runner.mjs:189)` → `cliCommand (src/cli-runner.mjs:29)`; blast radius `loadConfig (src/config.mjs:30)` 14 callers (tests `tests/config.test.mjs`), `buildReport (src/report.mjs:6)` 5 callers (`tests/report.test.mjs`), `compareRecords (src/compare.mjs:1)` 3 callers (`tests/compare.test.mjs`), `solidifySpec (src/solidify.mjs:1)` 5 callers (`tests/solidify.test.mjs`), `writeCases (src/requirements-to-cases.mjs:63)` 3 callers (`tests/requirements.test.mjs`), `startServer (target_app/server.mjs:115)` 6 callers (`tests/cli-runner.test.mjs`).
+
+### Confirmed remaining gaps
+| ID | Gap | Evidence | Fix (docs/commands only) |
+|---|---|---|---|
+| G-11 (MEDIUM) | Slash-command entry points `.claude/commands/build-poc-from-scratch.md` and `.opencode/commands/build-poc-from-scratch.md` are byte-identical to pack command from commit `872bf91` and still tell the agent to read `template/rebuild-from-scratch.md`, `template/template-adoption-guide.md`, `prompts/generate-system-architecture.md`, and `template/starter/` as local paths; none of those exist in this repo (only `template/poc-build-prompt.md` is retained). `scripts/check_markdown.mjs` misses them because paths are in code spans, not Markdown links. | `git blame -L 8,9` → `872bf91`; `ls template/`; `diff -u` against `plugins/.../commands/build-poc-from-scratch.md` → identical | Annotate external-pack location `D:/dev/codeflow-demo/template/...` in both commands and point architecture prompt step to local adapted `prompts/generate-system-architecture.md` |
+| G-12 (LOW) | Drifted doc claims: `docs/build-contract.md:5` still says `playwright-cli@0.1.27 (global)` after `@playwright/cli@0.1.27` became a local devDependency (`package.json:18`); `docs/evidence.md:22` retains ~19.8s gate timing vs final observed 18.935s | direct reads; `package.json`; `docs/verification.md` | Update two lines; revalidate Markdown |
+
+### Parity differences — accepted deviations, not defects
+| Area | Pack `D:/dev/codeflow-demo` | Current repo | Rationale |
+|---|---|---|---|
+| Prompts | 6 reusable prompts | 4 (`build-poc-from-scratch`, `generate-docs`, `generate-system-architecture`, `reuse-poc-template`) | 3 absent prompts are Level B E2E-plan / Playwright E2E / video-evidence, out of scope in `docs/build-contract.md` |
+| Plugin/skill bundle | `plugins/jeff-codeflow-poc-template/` with `jeff-poc-from-scratch` + `jeff-codeflow-poc-template` skills and bundled assets | No bundled `jeff-poc-from-scratch` skill; adapted `template/poc-build-prompt.md`, `.claude/commands`, `skills/*`, `.claude/skills/playwright-cli` | Pack isolation; upstream skill/prompt contract synced into `D:/dev/codeflow-demo` commit `e1ec2b4` |
+| Env template | `template/starter/.env.example` | Config table in `docs/build-contract.md`; no `.env` loader in Node runtime | Node ESM stack adaptation |
+| CI | Starter `offline` job (offline tests + probe) | `offline-gate` job with named offline-tests, probe-target, one-command gate, regression exports + compare steps; `npm ci` installs local `@playwright/cli` | Meets/exceeds pack Phase 4 gate; hosted run still **NOT VERIFIED** |
+| Git/hosted | 8+ commits, remote `origin` | 6 local commits, no remote, no PRs | G-7 decision-gated |
+
+### Verified matches to pack contract
+Step 0 docs, specs/plan, UJ/AC/test-matrix, training docs 01-11, config truth (`src/config.mjs:30`), adapter seam (`evals/adapter.mjs:6`), deterministic gate (`== all demo gates passed ==`), regression compare (`1` faulted / `0` reverted), committed `results/sample/` evidence, resolved retained `template/` links, CodeGraph CLI architecture evidence, and Markdown validation (`50 files, 0 errors`).
+
+## Round 3 — closure of G-11 and G-12 (skill / prompts / docs)
+- **Upstream pack (`D:/dev/codeflow-demo`):** `plugins/jeff-codeflow-poc-template/commands/build-poc-from-scratch.md` Step 1 now reads pack files from the installed `jeff-poc-from-scratch` skill `assets/` or external pack root, explicitly not assuming they exist inside the generated repo; `SKILL.md` step 7 adds the guardrail to rewrite pack-relative paths when copying slash commands into a generated repo.
+- **Local POC:** `.claude/commands/build-poc-from-scratch.md` and `.opencode/commands/build-poc-from-scratch.md` now link local adapted entry files and annotate `D:/dev/codeflow-demo` for external pack files; `docs/build-contract.md:5` records local `@playwright/cli` devDependency + global fallback; `docs/evidence.md:22` records final observed gate duration `18.935s`.

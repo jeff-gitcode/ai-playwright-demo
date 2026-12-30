@@ -9,7 +9,7 @@ Target inputs:
 $ARGUMENTS
 
 Follow the skill workflow:
-1. Read `template/poc-build-prompt.md`, `template/rebuild-from-scratch.md`, `template/template-adoption-guide.md`, `prompts/generate-system-architecture.md`, and `template/starter/`; stop if the pack is unavailable.
+1. Read the local adapted entry [`template/poc-build-prompt.md`](../../template/poc-build-prompt.md) and [`prompts/generate-system-architecture.md`](../../prompts/generate-system-architecture.md); external pack files `template/rebuild-from-scratch.md`, `template/template-adoption-guide.md`, and `template/starter/` live at `D:/dev/codeflow-demo` (packed with the `jeff-poc-from-scratch` skill `assets/`); stop if the pack is unavailable.
 2. Establish repository hygiene (Git baseline, `AGENTS.md`/`CLAUDE.md`, pack isolation, starter adaptation).
 3. Complete Step 0 (`docs/input-requirements.md`, `docs/build-contract.md`, `docs/traceability.md`) and the pre-code specs/plan.
 4. Execute phases 0–8; select only approved evidence layers and preserve deterministic gate/human-gate/fault/spec invariants.

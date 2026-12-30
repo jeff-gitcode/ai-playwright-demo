@@ -2,7 +2,7 @@
 
 - **Type:** local-first POC of "AI + Playwright-cli + Skills driven UI test script generation" four-step pipeline (requirements → cases → CLI execution/report → solidified Playwright Test regression).
 - **Evidence scope:** Level A gate-only by default, **plus in-scope real browser execution** via `playwright-cli` and `npx playwright test` because browser interaction is the target's core deliverable (INFERRED-4). Out of scope: Level B dashboard/Allure, walkthrough video/GIF, live model/eval layers, Promptfoo, hosted CI execution.
-- **Toolchain (observed 2026-12-30):** Node.js `v24.11.1`, npm `11.6.2`, `playwright-cli@0.1.27` (global), `@playwright/test@1.66.1` (local devDependency, lockfile `package-lock.json`), Chromium from `C:/Users/jeffl/AppData/Local/ms-playwright`. Python `3.13.14` + `uv 0.7.2` present but not required by this stack. `ffmpeg` not on PATH (video layer not applicable).
+- **Toolchain (observed 2026-12-30):** Node.js `v24.11.1`, npm `11.6.2`, `playwright-cli@0.1.27` (`@playwright/cli` local devDependency in `package.json`, with global fallback), `@playwright/test@1.66.1` (local devDependency, lockfile `package-lock.json`), Chromium from `C:/Users/jeffl/AppData/Local/ms-playwright`. Python `3.13.14` + `uv 0.7.2` present but not required by this stack. `ffmpeg` not on PATH (video layer not applicable).
 - **Data policy:** synthetic fixtures only (`data/fixtures.json`, `data/requirement.json`); no secrets, real PII, production URLs, or real credentials.
 
 ## Decision record
