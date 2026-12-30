@@ -1,7 +1,7 @@
 # Build Contract — ai-playwright-demo
 
 - **Type:** local-first POC of "AI + Playwright-cli + Skills driven UI test script generation" four-step pipeline (requirements → cases → CLI execution/report → solidified Playwright Test regression).
-- **Evidence scope:** Level A gate-only by default, **plus in-scope real browser execution** via `playwright-cli` and `npx playwright test` because browser interaction is the target's core deliverable (INFERRED-4). Out of scope: Level B dashboard/Allure, walkthrough video/GIF, live model/eval layers, Promptfoo, hosted CI execution.
+- **Evidence scope:** Level A gate-only by default, **plus in-scope real browser execution** via `playwright-cli` and `npx playwright test` because browser interaction is the target's core deliverable (INFERRED-4), and **hosted CI** (observed 2026-12-30). Out of scope: Level B dashboard/Allure, walkthrough video/GIF, live model/eval layers, Promptfoo.
 - **Toolchain (observed 2026-12-30):** Node.js `v24.11.1`, npm `11.6.2`, `playwright-cli@0.1.27` (`@playwright/cli` local devDependency in `package.json`, with global fallback), `@playwright/test@1.66.1` (local devDependency, lockfile `package-lock.json`), Chromium from `C:/Users/jeffl/AppData/Local/ms-playwright`. Python `3.13.14` + `uv 0.7.2` present but not required by this stack. `ffmpeg` not on PATH (video layer not applicable).
 - **Data policy:** synthetic fixtures only (`data/fixtures.json`, `data/requirement.json`); no secrets, real PII, production URLs, or real credentials.
 
@@ -16,7 +16,7 @@
 | AI Agent role | Deterministic Skill interpreter in `src/` | Keeps default gate model-free; real LLM agent execution NOT VERIFIED |
 | Regression runner | `npx playwright test` against `tests/*.spec.ts` | Article's 0-Token regression; no model or CLI calls |
 | Evidence scope | Level A + core browser execution | Dashboard/Allure/video/GIF/live-model/Promptfoo not selected |
-| CI | `.github/workflows/ci.yml` skeleton (offline gate) | Hosted execution NOT VERIFIED until observed |
+| CI | `.github/workflows/ci.yml` (offline gate + PATH/CLI browser provisioning) | Hosted run VERIFIED: `52665410161` success in 1m31s; `== all demo gates passed ==` in hosted log |
 | Evidence retention | Commit small inspectable reports/YAML/PNG under `results/sample/` (37 KB); ignore regenerated `results/final/`, `results/probe-evidence/`, `results/regression-demo/` | Inspectable evidence after clone without committing large regenerated outputs |
 
 ### Starter adaptation mapping (deviation recorded)
@@ -67,4 +67,4 @@ No sample-domain strings, fixtures, tools, or docs from the starter remain.
 - Evaluator/judge calibration probe (`probe_evaluator`): not applicable — deterministic target, no model-based checks.
 - Conversational/trajectory/component model suites: not applicable — no LLM traces or spans.
 - Level B dashboard + Playwright E2E/Allure report, video/GIF, live model/full multi-role workflow, Promptfoo: not selected (no approval; ffmpeg absent for video).
-- Hosted CI/report execution: **NOT VERIFIED** — workflow is a local-validated skeleton only.
+- Hosted Level B dashboard/Allure report: out of scope. Hosted CI gate execution is **VERIFIED** separately (`52665410161`).

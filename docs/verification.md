@@ -20,4 +20,5 @@ All commands were rerun from the final tree after the last documentation edit.
 ## Layer applicability
 - **Applicable and verified:** offline unit/integration, real `playwright-cli` exploration, deterministic scenario suite, probe, gate, regression compare, solidified Playwright Test regression, Markdown validation.
 - **Not applicable (recorded in `docs/build-contract.md`):** model evaluator/judge calibration, Promptfoo, live model/full multi-role workflow, Level B dashboard/Allure, video/GIF (`ffmpeg` absent), Playwright MCP server.
-- **NOT VERIFIED:** hosted CI/live-smoke runs, external target site, live AI agent execution, third-party "80%" speedup benchmark.
+- **Hosted CI VERIFIED:** GitHub Actions run `52665410161` on `8562d6a` — `offline-gate` success in 1m31s, exact `== all demo gates passed ==`, details in `docs/gate-report.md`; pack hosted CI `52665118556` success (17s).
+- **NOT VERIFIED:** live AI agent/MCP execution, external target site, third-party "80%" speedup benchmark.

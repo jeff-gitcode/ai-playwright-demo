@@ -37,9 +37,10 @@ Full architecture, detailed design, journeys, and tooling inventory: [`docs/syst
 | Regression compare (fault) | `node scripts/compare_runs.mjs results/regression-demo/baseline.json results/regression-demo/faulted.json` | exit `1` (`SC-04 pass_to_fail`) |
 | Regression compare (revert) | `node scripts/compare_runs.mjs results/regression-demo/baseline.json results/regression-demo/reverted.json` | exit `0` (`OK: no regression`) |
 | Four-step pipeline | `HUMAN_SIGNOFF=approved npm run pipeline` | 6 cases; 9/9 scenarios passed; `tests/login.spec.ts` solidified |
-| Markdown validation | `node scripts/check_markdown.mjs` | 48 files, 0 errors |
+| Markdown validation | `node scripts/check_markdown.mjs` | 50 files, 0 errors |
+| Hosted CI | GitHub Actions `52665410161` (`jeff-gitcode/ai-playwright-demo`, master `8562d6a`) | **VERIFIED** — `offline-gate` success in 1m31s; exact `== all demo gates passed ==` in hosted log |
 
-Hosted CI execution, live AI agent / MCP, and third-party "80%" benchmark: **NOT VERIFIED**.
+Remote: `https://github.com/jeff-gitcode/ai-playwright-demo` (public, HEAD `8562d6a` pushed). Live AI agent / MCP and third-party "80%" benchmark: **NOT VERIFIED**.
 
 ## Prerequisites
 
@@ -93,7 +94,7 @@ All options are read and enforced by `src/config.mjs:30` (supported/rejected tes
 
 ```text
 .claude/skills/playwright-cli/   official Skill installed by playwright-cli install --skills
-.github/workflows/ci.yml         CI skeleton (hosted execution NOT VERIFIED)
+.github/workflows/ci.yml         CI workflow (hosted run VERIFIED: 52665410161)
 data/                            synthetic requirement, fixtures, generated cases
 docs/                            Step 0-8 specs, architecture, evidence, training docs 01-11
 evals/                           scenarios, adapter seam, checks, suite runner
@@ -112,8 +113,8 @@ template/poc-build-prompt.md     retained pack entry prompt (full pack outside P
 
 ## Limits, risks, and omitted layers
 
-- **Explicitly not applicable / out of scope:** Playwright MCP server integration (documented alternative only), live AI coding agent / model-based evaluator / Promptfoo, Level B dashboard + Playwright E2E/Allure, walkthrough video/GIF (`ffmpeg` absent), hosted CI/live-smoke execution.
-- **NOT VERIFIED:** hosted CI run, live model calibration, external `saucedemo.com`, third-party "80%" speedup benchmark (article Section 07 states none exists; the figure is a course/promotional claim scoped to script generation only).
+- **Explicitly not applicable / out of scope:** Playwright MCP server integration (documented alternative only), live AI coding agent / model-based evaluator / Promptfoo, Level B dashboard + Playwright E2E/Allure, walkthrough video/GIF (`ffmpeg` absent).
+- **NOT VERIFIED:** live model calibration, external `saucedemo.com`, third-party "80%" speedup benchmark (article Section 07 states none exists; the figure is a course/promotional claim scoped to script generation only).
 - **Risk:** `playwright-cli` is 0.1.x; command syntax may drift — pinned `0.1.27`, `--help` is authoritative.
 
 ## Reuse / adoption

@@ -100,10 +100,11 @@ Per request, the generator pack in `D:/dev/codeflow-demo` was updated so future 
 | G-1, G-2, G-3, G-4, G-10 | CLOSED | Tier 1 verification above; Markdown 48 files, 0 errors |
 | G-5 | CLOSED (CLI) / NOT VERIFIED (MCP, GitNexus, PR, blame) | `codegraph` CLI index + two explore queries; `docs/system-architecture.md` |
 | G-6 | CLOSED | 4 reusable prompts adopted and linked |
-| G-7 | OPEN — decision-gated | No Git remote, push, or hosted CI run |
+| G-7 | CLOSED (Round 4) | Remote pushed; hosted CI `52665410161` success 1m31s; exact `== all demo gates passed ==` |
 | G-8 | OUT OF SCOPE — decision-gated | Level B UI/Allure, video/GIF, live model/Promptfoo not approved |
 | G-11 | CLOSED (Round 3) | Both slash commands rewritten with external-pack location; upstream command + `SKILL.md` guardrail updated |
 | G-12 | CLOSED (Round 3) | `docs/build-contract.md:5` and `docs/evidence.md:22` refreshed |
+| G-14 | CLOSED (Round 4) | Hosted CI PATH + CLI browser provisioning fixed (`8562d6a`); upstream adoption guide updated (`0e16b75`) |
 
 ## Round 2 — fresh gap investigation vs `D:/dev/codeflow-demo` (2026-12-30)
 
@@ -132,3 +133,9 @@ Step 0 docs, specs/plan, UJ/AC/test-matrix, training docs 01-11, config truth (`
 ## Round 3 — closure of G-11 and G-12 (skill / prompts / docs)
 - **Upstream pack (`D:/dev/codeflow-demo`):** `plugins/jeff-codeflow-poc-template/commands/build-poc-from-scratch.md` Step 1 now reads pack files from the installed `jeff-poc-from-scratch` skill `assets/` or external pack root, explicitly not assuming they exist inside the generated repo; `SKILL.md` step 7 adds the guardrail to rewrite pack-relative paths when copying slash commands into a generated repo.
 - **Local POC:** `.claude/commands/build-poc-from-scratch.md` and `.opencode/commands/build-poc-from-scratch.md` now link local adapted entry files and annotate `D:/dev/codeflow-demo` for external pack files; `docs/build-contract.md:5` records local `@playwright/cli` devDependency + global fallback; `docs/evidence.md:22` records final observed gate duration `18.935s`.
+
+## Round 4 — G-7 hosted publication and G-14 CI PATH fix (2026-12-30)
+- **Publication:** pushed pack commits `059c09e..0e16b75` to `https://github.com/jeff-gitcode/codeflow-demo.git`; created public remote `https://github.com/jeff-gitcode/ai-playwright-demo` and pushed HEAD `480e7c5`.
+- **G-14 root cause (observed on hosted runner):** run `52665149522` failed exit `127` at `playwright-cli --version` (`command not found`). `npm ci` creates `node_modules/.bin`, but GitHub Actions does not add it to `PATH` for subsequent `run:` steps; additionally `@playwright/cli@0.1.27` bundles `playwright-core@1.67.0-alpha-2026-12-17` vs `@playwright/test@1.66.1`, requiring its own browser install.
+- **Fix `8562d6a`:** append `$PWD/node_modules/.bin` to `$GITHUB_PATH` and run `playwright-cli install-browser chromium` alongside `npx playwright install chromium`. Upstream `template/template-adoption-guide.md:230` (pack `0e16b75`) encodes the same rule; bundled assets synced, targeted pack tests 17 passed.
+- **Hosted CI VERIFIED:** `52665410161` on `8562d6a` → `offline-gate` success in 1m31s, all 18 steps green; hosted log contains exact `== all demo gates passed ==`, `target probe: 6/6 checks passed`, `scenario suite: 9 passed, 0 failed, 0 skipped`, `1 passed (987ms)`, `REGRESSION: 1 scenario(s) regressed`, `OK: no regression`. Pack hosted CI `52665118556` success (17s); `0e16b75` docs-only push did not trigger pack CI due to path filters.
