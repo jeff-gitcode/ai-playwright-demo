@@ -19,7 +19,7 @@
 | Walkthrough video/GIF | `ffmpeg-static` + `ffprobe-static` + `edge-tts` local tools | Live UI/API footage >300s, burned-in SRT + TTS, 8× full-video GIF in `assets/`; generated media gitignored |
 | Live model / Promptfoo | Opt-in `LIVE_MODE=live` via Ollama `qwen3-coder:latest`; local JS provider for Promptfoo | Default gate remains deterministic/model-free; human gates, faults, and decision logic preserved |
 | Evidence scope | Level A + core browser + Level B + video + live/Promptfoo | Deterministic default preserved; hosted live/media runs not claimed |
-| CI | `.github/workflows/ci.yml` (offline gate + PATH/CLI browser provisioning) | Hosted run VERIFIED: `52665410161` success in 1m31s; `== all demo gates passed ==` in hosted log |
+| CI | `.github/workflows/ci.yml` (offline gate + PATH/CLI browser provisioning) | Hosted run VERIFIED: `52718114072` on `2bd77fd`; exact `== all demo gates passed ==` in hosted log (`52665410161` historical Round 4 run) |
 | Evidence retention | Commit small inspectable reports/YAML/PNG under `results/sample/` (37 KB); ignore regenerated `results/final/`, `results/probe-evidence/`, `results/regression-demo/` | Inspectable evidence after clone without committing large regenerated outputs |
 
 ### Starter adaptation mapping (deviation recorded)
@@ -81,4 +81,4 @@ No sample-domain strings, fixtures, tools, or docs from the starter remain.
 
 ## Out-of-scope layers (recorded omissions)
 - Evaluator/judge calibration probe (`probe_evaluator`) on cloud models: not applicable — local deterministic checks and local Promptfoo assertions only.
-- Hosted live-model / media execution: GitHub Actions does not run Ollama or video capture; those layers are local-only. Hosted CI gate execution is **VERIFIED** (`52665410161`, `52665959072`).
+- Hosted live-model / media execution: GitHub Actions does not run Ollama or video capture; those layers are local-only. Hosted CI gate execution is **VERIFIED** (`52718114072`; earlier runs `52665410161`, `52665959072` historical).

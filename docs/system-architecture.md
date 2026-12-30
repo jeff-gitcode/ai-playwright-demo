@@ -3,10 +3,10 @@
 - **Date:** 2026-12-30
 - **Source URL:** https://mp.weixin.qq.com/s/EajgkurRR17jA1j__FGcUw
 - **Source title:** `AI + Playwright-cli + Skills驱动 UI 自动化测试脚本生成提效 80%（附完整流程）`
-- **Repository / commit:** `D:/dev/ai-playwright-demo` (remote `origin https://github.com/jeff-gitcode/ai-playwright-demo`); final G-8 implementation pending commit
+- **Repository / commit:** `D:/dev/ai-playwright-demo` @ `2bd77fd` (remote `origin https://github.com/jeff-gitcode/ai-playwright-demo`, clean and pushed)
 - **Scope:** full Parts I–IV
-- **Method:** `jeff-explore-code-skill` invoked with `codegraph` CLI fallback (CodeGraph **MCP** tool `codegraph_explore` not exposed in this harness): `codegraph init --local-only -y .` → indexed 33 files, 225 nodes, 498 edges (0.76 MB); `codegraph explore "runSuite makeCaseFor cliCommand human gate signoff" -p .` → call path `runSuite (evals/runner.mjs:12)` → `makeCaseFor (evals/adapter.mjs:6)` → `runHumanGateJourney (src/cli-runner.mjs:189)` → `cliCommand (src/cli-runner.mjs:29)` and blast-radius callers/tests; `codegraph explore "writeCases solidifySpec buildReport startServer" -p .` → 16 symbols across 3 files with callers/tests. Combined with targeted static reads and observed local runs; GitNexus/PR/blame **NOT VERIFIED**.
-- **Evidence availability:** source article VERIFIED via direct HTML fetch (initial `read` hit WeChat captcha); local runtime + CodeGraph CLI index + hosted CI (`52665410161`) VERIFIED; live AI agent / MCP NOT VERIFIED.
+- **Method:** `jeff-explore-code-skill` invoked with `codegraph` CLI fallback (CodeGraph **MCP** tool `codegraph_explore` not exposed in this harness): `codegraph init --local-only -y .` + `codegraph sync .` → indexed 52 files, 462 nodes, 986 edges (1.39 MB); `codegraph explore "runSuite makeCaseFor cliCommand human gate signoff" -p .` → call path `runSuite (evals/runner.mjs:12)` → `makeCaseFor (evals/adapter.mjs:6)` → `runHumanGateJourney (src/cli-runner.mjs:189)` → `cliCommand (src/cli-runner.mjs:29)` and blast-radius callers/tests; `codegraph explore "probeMcp runLocalAgent recordUserJourneyVideo" -p .` → 34 symbols across 4 files including `runMcpLoginJourney (src/mcp-runner.mjs:14)`; `codegraph explore "runLocalWorkflow buildReport writeReport" -p .` → `buildReport (src/report.mjs:6)` with 9 callers across live workflow, local agent, runner, and checks. Combined with targeted static reads and observed local runs; GitNexus/PR/blame **NOT VERIFIED**.
+- **Evidence availability:** source article VERIFIED via direct HTML fetch (initial `read` hit WeChat captcha); local runtime + synced CodeGraph CLI index + hosted CI (`52718114072`) + opt-in MCP/local agent VERIFIED.
 
 ## Part I — System Architecture
 
@@ -15,11 +15,11 @@
 |---|---|---|
 | Linked specification | VERIFIED | Full `#js_content` read via browser UA; 11 sections |
 | Local source / tests / scripts | VERIFIED | Direct reads with `file:line` references below |
-| Git history | VERIFIED (local) | `872bf91` → `b748fca`, `9a6929a`, `83f787d`, `13e7e3b`; no remote |
-| CodeGraph CLI | VERIFIED | `codegraph init --local-only -y .` (33 files / 225 nodes / 498 edges) + two `codegraph explore` queries |
-| CodeGraph MCP / GitNexus / PR / blame | NOT VERIFIED | MCP tool not exposed; single local repo, no PRs |
+| Git history | VERIFIED (local + GitHub) | `872bf91` → `b748fca`, `9a6929a`, `83f787d`, `13e7e3b` → `2bd77fd`; remote `jeff-gitcode/ai-playwright-demo` pushed; no PRs |
+| CodeGraph CLI | VERIFIED | `codegraph init` + `codegraph sync .` (52 files / 462 nodes / 986 edges) + 4 `codegraph explore` queries |
+| CodeGraph MCP / GitNexus / PR / blame | NOT VERIFIED | MCP tool not exposed; no PRs opened |
 | Runtime browser + CLI | VERIFIED | `playwright-cli@0.1.27`, Chromium, `npx playwright test@1.66.1` |
-| Hosted CI | VERIFIED | GitHub Actions `52665410161` success in 1m31s; exact gate marker in hosted log |
+| Hosted CI | VERIFIED | GitHub Actions `52718114072` on `2bd77fd` success; exact gate marker in hosted log (`52665410161` historical Round 4 run) |
 | Level B UI E2E / Allure | VERIFIED | 4 journeys; directory + single-file browser-verified; 9 screenshots + 4 traces |
 | Walkthrough video / GIF | VERIFIED | 330.21s VP9/Opus, 0 black, 16 frames, 8× GIF |
 | Opt-in local Ollama / Promptfoo | VERIFIED | probe 4/4, live workflow PASS, Promptfoo 5/5 (default gate remains model-free) |
@@ -122,13 +122,13 @@ sequenceDiagram
 - 32 offline `node:test` tests (`npm test`, 472ms, 1 marker-live skipped), 6 target probe checks, 9 deterministic scenarios, 1 solidified Playwright test, compare exits `1` faulted / `0` reverted; Level B 4 E2E + Allure, 330.21s video, live model probe 4/4, Promptfoo 5/5. Exact observed outputs in `docs/verification.md`.
 
 ### Git history context
-- `872bf91` baseline, `b748fca` phases 0-4, `9a6929a` phases 5-8 evidence, `83f787d` Tier 1 gap closure, `13e7e3b` committed sample PNG evidence; upstream pack `059c09e` + follow-up CodeGraph-fallback clause. No remotes, branches beyond local default, tags, PRs, or blame review performed (not applicable / NOT VERIFIED).
+- `872bf91` baseline, `b748fca` phases 0-4, `9a6929a` phases 5-8 evidence, `83f787d` Tier 1 gap closure, `13e7e3b` committed sample PNG evidence, `480e7c5`/`545a523` doc/prompt closure, `8562d6a`/`ee8f26d` hosted CI fix and record, `85c898a` G-8 layers, `2bd77fd` opt-in MCP + local agent; upstream pack `059c09e` → `1726e4f`. Pushed to `https://github.com/jeff-gitcode/ai-playwright-demo`; no tags, PRs, or blame review performed (**NOT VERIFIED**).
 
 ### Technical debt, risks, unknowns, NOT VERIFIED
 - **CLI 0.1.x drift:** command syntax may change; pinned observed version `0.1.27`, `--help` is authoritative (`docs/runtime-probe.md`).
 - **Windows CLI shim:** local `node_modules` / PATH JS entry verified; `.cmd` shell fallback is less quote-safe (**NOT VERIFIED** on non-standard installs).
-- **Live AI agent / MCP:** not implemented; **NOT VERIFIED**.
-- **Hosted CI:** VERIFIED (`52665410161`, 1m31s); first run `52665149522` failed exit `127` on PATH, fixed in `8562d6a` (`$GITHUB_PATH` + CLI browser install).
+- **Opt-in live AI agent / MCP:** VERIFIED as dedicated scripts (`npm run probe:mcp` 5/5; `HUMAN_SIGNOFF=approved npm run agent:local` `report=PASS`); default gate remains CLI-only and model-free.
+- **Hosted CI:** VERIFIED (`52718114072` on `2bd77fd`, exact marker); first run `52665149522` failed exit `127` on PATH, fixed in `8562d6a` (`$GITHUB_PATH` + CLI browser install); `52665410161` is historical Round 4 evidence.
 - **"提效 80%" claim:** article's promotional/course figure, no third-party benchmark; **NOT VERIFIED** as a measured speedup.
 
 ### Required-evidence checklist and limits
@@ -200,8 +200,8 @@ flowchart LR
 | Solidified E2E regression | `tests/login.spec.ts` | `npx playwright test` | VERIFIED (1 passed) |
 | Markdown validation | `scripts/check_markdown.mjs` | `node scripts/check_markdown.mjs` | VERIFIED (60 files, 0 errors) |
 | Pipeline entry point | `src/cli.mjs` | `HUMAN_SIGNOFF=approved npm run pipeline` | VERIFIED (6 cases, 9/9, spec solidified) |
-| Hosted CI | `.github/workflows/ci.yml` | GitHub Actions `52665410161` | VERIFIED (1m31s, exact marker) |
-| Promptfoo / video / live model | none (out of scope) | — | not applicable |
+| Hosted CI | `.github/workflows/ci.yml` | GitHub Actions `52718114072` (`2bd77fd`) | VERIFIED (exact marker; `52665410161` historical Round 4) |
+| Opt-in layers | `playwright.e2e.config.ts`, `scripts/record_user_journey_video.mjs`, `scripts/probe_live_model.mjs`, `evals/promptfoo/`, `scripts/probe_mcp.mjs`, `scripts/run_local_agent.mjs` | `npm run verify:e2e`, `npm run video`, `npm run probe:live`, `npm run promptfoo`, `npm run probe:mcp`, `npm run agent:local` | VERIFIED (default gate isolated) |
 
 ### Installed tools observed
 `node v24.11.1`, `npm 11.6.2`, `playwright-cli 0.1.27`, `@playwright/test 1.66.1`, `allure-playwright 3.17.0`, `allure-commandline 2.46.2`, `ffmpeg-static 5.3.0`, `ffprobe-static 3.1.0`, `@playwright/mcp 0.0.88`, `@modelcontextprotocol/sdk 1.32.3`, Chromium, Ollama `0.16.3` (`qwen3-coder:latest`), Promptfoo `0.126.0`, `edge-tts 7.4.3`, `codegraph` CLI (local-only index), Python `3.13.14`. CodeGraph/GitNexus MCP **NOT VERIFIED**.

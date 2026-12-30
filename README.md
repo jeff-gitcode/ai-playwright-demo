@@ -38,7 +38,7 @@ Full architecture, detailed design, journeys, and tooling inventory: [`docs/syst
 | Regression compare (revert) | `node scripts/compare_runs.mjs results/regression-demo/baseline.json results/regression-demo/reverted.json` | exit `0` (`OK: no regression`) |
 | Four-step pipeline | `HUMAN_SIGNOFF=approved npm run pipeline` | 6 cases; 9/9 scenarios passed; `tests/login.spec.ts` solidified |
 | Markdown validation | `node scripts/check_markdown.mjs` | 60 files, 0 errors |
-| Hosted CI | GitHub Actions `52665410161` (`jeff-gitcode/ai-playwright-demo`, master `8562d6a`) | **VERIFIED** — `offline-gate` success in 1m31s; exact `== all demo gates passed ==` in hosted log |
+| Hosted CI | GitHub Actions `52718114072` (`jeff-gitcode/ai-playwright-demo`, master `2bd77fd`) | **VERIFIED** — `offline-gate` success; exact `== all demo gates passed ==` in hosted log (`52665410161` historical Round 4 run) |
 | Level B UI E2E + Allure | `npm run e2e && npm run allure && npm run verify:allure` | 4/4 journeys pass; Allure directory + single-file browser-verified; 9 screenshots + 4 traces |
 | Walkthrough video + GIF | `npm run video` | **VERIFIED** — 330.21s VP9/Opus, 0 black events, 0 over-slot warnings, 16 frames, GIF 624,053 bytes ([`docs/video-evidence.md`](docs/video-evidence.md)) |
 | Local live model + Promptfoo | `npm run probe:live`; `npm run workflow:live`; `npm run promptfoo` | **VERIFIED** — probe 4/4; workflow `PASS`; Promptfoo 5/5, 0 errors |
@@ -100,7 +100,7 @@ All options are read and enforced by `src/config.mjs:30` (supported/rejected tes
 
 ```text
 .claude/skills/playwright-cli/   official Skill installed by playwright-cli install --skills
-.github/workflows/ci.yml         CI workflow (hosted run VERIFIED: 52665410161)
+.github/workflows/ci.yml         CI workflow (hosted run VERIFIED: 52718114072)
 assets/user-journey.gif          8x full-video walkthrough preview (committed)
 data/                            synthetic requirement, fixtures, generated cases
 docs/                            Step 0-8 specs, architecture, evidence, training docs 01-11
@@ -129,7 +129,7 @@ template/poc-build-prompt.md     retained pack entry prompt (full pack outside P
 
 ## Reuse / adoption
 
-Copy [`prompts/build-poc-from-scratch.md`](prompts/build-poc-from-scratch.md) and follow the steps there; companion prompts: [`generate-system-architecture.md`](prompts/generate-system-architecture.md), [`generate-docs.md`](prompts/generate-docs.md), [`reuse-poc-template.md`](prompts/reuse-poc-template.md). Lessons and environment notes: [`docs/lessons-learned.md`](docs/lessons-learned.md), [`docs/experience.md`](docs/experience.md).
+Copy [`prompts/build-poc-from-scratch.md`](prompts/build-poc-from-scratch.md) and follow the steps there; companion prompts: [`generate-system-architecture.md`](prompts/generate-system-architecture.md), [`generate-docs.md`](prompts/generate-docs.md), [`reuse-poc-template.md`](prompts/reuse-poc-template.md), and the Level B prompts [`generate-user-journey-e2e-plan.md`](prompts/generate-user-journey-e2e-plan.md), [`implement-user-journey-e2e-playwright.md`](prompts/implement-user-journey-e2e-playwright.md), [`record-user-journey-video-evidence.md`](prompts/record-user-journey-video-evidence.md). Lessons and environment notes: [`docs/lessons-learned.md`](docs/lessons-learned.md), [`docs/experience.md`](docs/experience.md).
 
 ## Evidence and documentation index
 
