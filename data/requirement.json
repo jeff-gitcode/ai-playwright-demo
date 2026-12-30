@@ -1,0 +1,28 @@
+{
+  "id": "REQ-LOGIN-01",
+  "title": "合成商城登录与商品页",
+  "source": "docs/input-requirements.md (Section 06 / Section 08)",
+  "test_points": [
+    {
+      "id": "TP-01",
+      "priority": "P0",
+      "name": "有效账号登录进入商品页",
+      "steps": ["open /login", "snapshot", "fill Username", "fill Password", "click Login", "snapshot", "screenshot"],
+      "expected_result": "Products heading visible after login"
+    },
+    {
+      "id": "TP-02",
+      "priority": "P1",
+      "name": "错误密码登录被拒绝",
+      "steps": ["open /login", "snapshot", "fill Username", "fill Password with invalid value", "click Login", "snapshot"],
+      "expected_result": "Invalid credentials alert visible; Products not shown"
+    },
+    {
+      "id": "TP-03",
+      "priority": "P0",
+      "name": "验证码登录交人工处理",
+      "steps": ["open /human-gate", "snapshot", "screenshot"],
+      "expected_result": "Human verification notice visible; no automated captcha entry"
+    }
+  ]
+}

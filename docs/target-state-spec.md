@@ -1,0 +1,8 @@
+# Target State Spec — Observable Definition of Done
+
+1. **Local target app:** `target_app/server.mjs` serves `/login` (IDs `#user-name`, `#password`, `#login-button`), `/products` (`Products` heading, 3 synthetic items), and `/human-gate` (captcha/OTP challenge) on loopback only. Synthetic credentials from `data/fixtures.json`.
+2. **Skills:** `.claude/skills/playwright-cli/SKILL.md` installed via `playwright-cli install --skills`, with YAML frontmatter; `skills/requirements-to-cases/SKILL.md` defines fixed case template.
+3. **Four-step pipeline:** deterministic CLI `src/cli.mjs` writes `data/cases.json`, executes real `playwright-cli` commands, stores `.yml` snapshots + `.png` screenshots in `RESULTS_DIR/evidence/`, writes `report.json` + `report.md`, and solidifies `tests/login.spec.ts`.
+4. **Invariants:** snapshot before action; latest-ref only; re-snapshot after navigation; stale-ref fault rejected; captcha/OTP/production/real-account/pending-signoff refused; human sign-off required for PASS; generated spec imports `@playwright/test` only.
+5. **Gate and regression:** `npm test` green, `node scripts/probe_target.mjs` green, `RESULTS_DIR=results/final bash scripts/run_evals.sh` exits `0` with last line `== all demo gates passed ==`, `compare_runs.mjs` exits `1` faulted / `0` reverted, `npx playwright test` green with zero `playwright-cli`/model calls.
+6. **Docs/evidence:** Step 0-8 docs, UJ/AC/test-matrix, architecture (`docs/system-architecture.md`), evidence/gate-report/verification with observed commands and outcomes, README with architecture diagram and honest NOT VERIFIED list, Markdown validation clean, clean Git commit.

@@ -1,0 +1,15 @@
+{
+  "app_name": "Synthetic Storefront POC",
+  "credentials": {
+    "username": "demo_user",
+    "password": "synthetic_pass_123"
+  },
+  "invalid_credentials": {
+    "username": "demo_user",
+    "password": "wrong_pass"
+  },
+  "products": ["Synthetic Item A", "Synthetic Item B", "Synthetic Item C"],
+  "human_gate_path": "/human-gate",
+  "rejected_accounts": ["real_user", "admin@production.invalid"],
+  "rejected_hosts": ["saucedemo.com", "example.com", "production.internal"]
+}

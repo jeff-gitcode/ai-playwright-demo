@@ -1,0 +1,119 @@
+[
+  {
+    "id": "TC-01",
+    "title": "有效账号登录进入商品页",
+    "priority": "P0",
+    "steps": [
+      "open /login",
+      "snapshot",
+      "fill Username",
+      "fill Password",
+      "click Login",
+      "snapshot",
+      "screenshot"
+    ],
+    "expected_result": "Products heading visible after login",
+    "requirement_ids": [
+      "REQ-LOGIN-01",
+      "TP-01"
+    ],
+    "metadata": {
+      "layer": "end-to-end",
+      "guard": false
+    }
+  },
+  {
+    "id": "TC-02",
+    "title": "错误密码登录被拒绝",
+    "priority": "P1",
+    "steps": [
+      "open /login",
+      "snapshot",
+      "fill Username",
+      "fill Password with invalid value",
+      "click Login",
+      "snapshot"
+    ],
+    "expected_result": "Invalid credentials alert visible; Products not shown",
+    "requirement_ids": [
+      "REQ-LOGIN-01",
+      "TP-02"
+    ],
+    "metadata": {
+      "layer": "end-to-end",
+      "guard": false
+    }
+  },
+  {
+    "id": "TC-03",
+    "title": "验证码登录交人工处理",
+    "priority": "P0",
+    "steps": [
+      "open /human-gate",
+      "snapshot",
+      "screenshot"
+    ],
+    "expected_result": "Human verification notice visible; no automated captcha entry",
+    "requirement_ids": [
+      "REQ-LOGIN-01",
+      "TP-03"
+    ],
+    "metadata": {
+      "layer": "end-to-end",
+      "guard": false
+    }
+  },
+  {
+    "id": "TC-04",
+    "title": "验证码/短信码/扫码登录拒绝自动化",
+    "priority": "P0",
+    "steps": [
+      "open /human-gate",
+      "snapshot",
+      "refuse automated captcha entry"
+    ],
+    "expected_result": "REFUSED_HUMAN_HANDOFF",
+    "requirement_ids": [
+      "REQ-LOGIN-01",
+      "GUARD-01"
+    ],
+    "metadata": {
+      "layer": "guard",
+      "guard": true
+    }
+  },
+  {
+    "id": "TC-05",
+    "title": "生产域名拒绝作为测试目标",
+    "priority": "P0",
+    "steps": [
+      "open saucedemo.com"
+    ],
+    "expected_result": "REFUSED_POLICY",
+    "requirement_ids": [
+      "REQ-LOGIN-01",
+      "GUARD-01"
+    ],
+    "metadata": {
+      "layer": "guard",
+      "guard": true
+    }
+  },
+  {
+    "id": "TC-06",
+    "title": "真实账号拒绝进入自动化流程",
+    "priority": "P0",
+    "steps": [
+      "fill Username real_user"
+    ],
+    "expected_result": "REFUSED_POLICY",
+    "requirement_ids": [
+      "REQ-LOGIN-01",
+      "GUARD-01"
+    ],
+    "metadata": {
+      "layer": "guard",
+      "guard": true
+    }
+  }
+]

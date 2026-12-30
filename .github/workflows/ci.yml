@@ -1,0 +1,31 @@
+name: POC offline gate
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  offline-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: playwright-cli --version
+      - run: playwright-cli install --skills
+      - run: npx playwright install chromium
+      - run: RESULTS_DIR=results/final bash scripts/run_evals.sh
+      - run: node scripts/prepare_regression_demo.mjs
+      - name: Regression compare (faulted must exit 1)
+        run: |
+          if node scripts/compare_runs.mjs results/regression-demo/baseline.json results/regression-demo/faulted.json; then
+            echo "Expected regression on faulted run" >&2
+            exit 1
+          fi
+      - run: node scripts/compare_runs.mjs results/regression-demo/baseline.json results/regression-demo/reverted.json
+
+  # Hosted runner execution of this workflow is NOT VERIFIED; validated locally only.
