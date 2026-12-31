@@ -1,0 +1,213 @@
+[
+  {
+    "name": "Core Execution",
+    "slug": "core-execution",
+    "files": [
+      "src/cli-runner.mjs",
+      "src/cli.mjs",
+      "src/mcp-runner.mjs",
+      "src/live-agent.mjs",
+      "src/config.mjs",
+      "src/faults.mjs"
+    ]
+  },
+  {
+    "name": "Evaluation & Testing",
+    "slug": "evaluation-testing",
+    "files": [
+      "evals/adapter.mjs",
+      "evals/checks.mjs",
+      "evals/promptfoo/provider.mjs",
+      "evals/runner.mjs",
+      "evals/scenarios.mjs",
+      "tests/cli-runner.test.mjs",
+      "tests/compare.test.mjs",
+      "tests/config.test.mjs",
+      "tests/e2e/dashboard.spec.ts",
+      "tests/faults.test.mjs",
+      "tests/live.test.mjs",
+      "tests/login.spec.ts",
+      "tests/report.test.mjs",
+      "tests/requirements.test.mjs",
+      "tests/skills.test.mjs",
+      "tests/solidify.test.mjs"
+    ]
+  },
+  {
+    "name": "Documentation & Specs",
+    "slug": "documentation-specs",
+    "files": [],
+    "children": [
+      {
+        "name": "Documentation & Specs — docs",
+        "slug": "documentation-specs-docs",
+        "files": [
+          "docs/01-overview.md",
+          "docs/02-prerequisites.md",
+          "docs/03-architecture.md",
+          "docs/04-installation.md",
+          "docs/05-quick-start.md",
+          "docs/06-how-it-works.md",
+          "docs/07-scenarios.md",
+          "docs/08-configuration.md",
+          "docs/09-evidence.md",
+          "docs/10-limits.md",
+          "docs/11-quality-checklist.md",
+          "docs/build-contract.md",
+          "docs/current-state-spec.md",
+          "docs/demo-runbook.md",
+          "docs/evidence.md",
+          "docs/experience.md",
+          "docs/framework-notes.md",
+          "docs/gap-analysis.md",
+          "docs/gate-report.md",
+          "docs/implementation-prompt.md",
+          "docs/input-requirements.md",
+          "docs/lessons-learned.md",
+          "docs/live-model-probe.md",
+          "docs/local-agent-and-mcp.md",
+          "docs/poc-plan.md",
+          "docs/promptfoo-eval.md",
+          "docs/runtime-probe.md",
+          "docs/system-architecture.md",
+          "docs/target-state-spec.md",
+          "docs/traceability.md",
+          "docs/verification.md",
+          "docs/video-evidence.md"
+        ]
+      },
+      {
+        "name": "Documentation & Specs — acceptance-criteria",
+        "slug": "documentation-specs-acceptance-criteria",
+        "files": [
+          "docs/acceptance-criteria/UJ-01.md",
+          "docs/acceptance-criteria/UJ-02.md",
+          "docs/acceptance-criteria/UJ-03.md",
+          "docs/acceptance-criteria/UJ-04.md",
+          "docs/acceptance-criteria/UJ-05.md",
+          "docs/acceptance-criteria/UJ-06.md",
+          "docs/acceptance-criteria/UJ-07.md"
+        ]
+      },
+      {
+        "name": "Documentation & Specs — test-matrix",
+        "slug": "documentation-specs-test-matrix",
+        "files": [
+          "docs/test-matrix/traceability.md"
+        ]
+      },
+      {
+        "name": "Documentation & Specs — user-journeys",
+        "slug": "documentation-specs-user-journeys",
+        "files": [
+          "docs/user-journeys/UJ-01.md",
+          "docs/user-journeys/UJ-02.md",
+          "docs/user-journeys/UJ-03.md",
+          "docs/user-journeys/UJ-04.md",
+          "docs/user-journeys/UJ-05.md",
+          "docs/user-journeys/UJ-06.md",
+          "docs/user-journeys/UJ-07.md"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Prompts & Templates",
+    "slug": "prompts-templates",
+    "files": [
+      "prompts/build-poc-from-scratch.md",
+      "prompts/generate-docs.md",
+      "prompts/generate-system-architecture.md",
+      "prompts/generate-user-journey-e2e-plan.md",
+      "prompts/implement-user-journey-e2e-playwright.md",
+      "prompts/record-user-journey-video-evidence.md",
+      "prompts/reuse-poc-template.md",
+      "template/poc-build-prompt.md"
+    ]
+  },
+  {
+    "name": "Scripts & Utilities",
+    "slug": "scripts-utilities",
+    "files": [
+      "scripts/check_markdown.mjs",
+      "scripts/clean_e2e.mjs",
+      "scripts/compare_runs.mjs",
+      "scripts/generate_allure_report.mjs",
+      "scripts/narrate_video.py",
+      "scripts/prepare_regression_demo.mjs",
+      "scripts/probe_live_model.mjs",
+      "scripts/probe_mcp.mjs",
+      "scripts/probe_target.mjs",
+      "scripts/record_user_journey_video.mjs",
+      "scripts/run_evals.sh",
+      "scripts/run_live_workflow.mjs",
+      "scripts/run_local_agent.mjs",
+      "scripts/run_suite.mjs",
+      "scripts/solidify.mjs",
+      "scripts/verify_allure_report.mjs",
+      "scripts/verify_video.mjs"
+    ]
+  },
+  {
+    "name": "Requirements & Cases",
+    "slug": "requirements-cases",
+    "files": [
+      "data/cases.json",
+      "data/fixtures.json",
+      "data/requirement.json",
+      "src/requirements-to-cases.mjs",
+      "src/solidify.mjs"
+    ]
+  },
+  {
+    "name": "Reports & Results",
+    "slug": "reports-results",
+    "files": [
+      "src/report.mjs",
+      "results/sample/evidence/01-login.yml",
+      "results/sample/evidence/02-products.yml",
+      "results/sample/evidence/04-human-gate.yml",
+      "results/sample/report.json",
+      "results/sample/report.md",
+      "results/sample/run_export.json"
+    ]
+  },
+  {
+    "name": "Skills",
+    "slug": "skills",
+    "files": [
+      "skills/cli-execution-sop/SKILL.md",
+      "skills/requirements-to-cases/SKILL.md"
+    ]
+  },
+  {
+    "name": "Target Application",
+    "slug": "target-application",
+    "files": [
+      "target_app/dashboard.mjs",
+      "target_app/server.mjs"
+    ]
+  },
+  {
+    "name": "Configuration",
+    "slug": "configuration",
+    "files": [
+      "package.json",
+      "playwright.config.ts",
+      "playwright.e2e.config.ts",
+      "evals/promptfoo/promptfooconfig.yaml",
+      "evals/promptfoo/tests.yaml",
+      "plan.md"
+    ]
+  },
+  {
+    "name": "Other",
+    "slug": "other",
+    "files": [
+      "AGENTS.md",
+      "CLAUDE.md",
+      "README.md",
+      "src/compare.mjs"
+    ]
+  }
+]
