@@ -16,6 +16,7 @@
 | Local source / tests / scripts | VERIFIED | Direct reads with `file:line` references below |
 | Git history | VERIFIED (local + GitHub) | `872bf91` → `b748fca`, `9a6929a`, `83f787d`, `13e7e3b` → `2bd77fd`; remote `jeff-gitcode/ai-playwright-demo` pushed; no PRs |
 | CodeGraph CLI | VERIFIED | `codegraph init` + `codegraph sync .` (52 files / 462 nodes / 986 edges) + 4 `codegraph explore` queries |
+| GitNexus CLI + Wiki | VERIFIED | `npx gitnexus analyze` (`1.6.12`) → 811 nodes / 1,657 edges / 23 clusters / 18 flows, 120 files; `impact runSuite` → 3 callers, LOW, exact; `detect-changes` → 2 files / 3 symbols, low; `npx gitnexus wiki --provider custom --model deepseek-v4.1-flash` via local `x-opencode-session` bridge → 16 pages + `index.html` in ignored `.gitnexus/wiki/` (135.2s) |
 | CodeGraph MCP / GitNexus MCP | NOT VERIFIED | MCP tools not exposed in this harness; `gh pr list --state all` → `[]` on both repos (direct pushes to `master`, no PRs); native `git log`/`git blame` VERIFIED |
 | Runtime browser + CLI | VERIFIED | `playwright-cli@0.1.27`, Chromium, `npx playwright test@1.66.1` |
 | Hosted CI | VERIFIED | GitHub Actions `52718114072` on `2bd77fd` success; exact gate marker in hosted log (`52665410161` historical Round 4 run) |

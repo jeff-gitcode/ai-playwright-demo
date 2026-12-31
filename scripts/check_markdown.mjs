@@ -4,9 +4,10 @@ import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { resolve, dirname, relative } from 'node:path';
 
 const ROOT = resolve(import.meta.dirname, '..');
-// Vendored official CLI Skill docs belong to the upstream playwright-cli package.
-const SKIP_DIRS = new Set(['node_modules', '.git', 'results', '.playwright-cli', '.playwright', 'test-results']);
+// Vendored upstream CLI Skill docs and generated GitNexus graph/wiki output are not authored repo docs.
+const SKIP_DIRS = new Set(['node_modules', '.git', 'results', '.playwright-cli', '.playwright', 'test-results', '.gitnexus']);
 const SKIP_FILES = new Set(['.claude/skills/playwright-cli']);
+const SKIP_DIR_PREFIXES = ['.claude/skills/gitnexus-'];
 
 function mdFiles(dir) {
   const out = [];
@@ -14,7 +15,7 @@ function mdFiles(dir) {
     if (SKIP_DIRS.has(name)) continue;
     const full = resolve(dir, name);
     const relPath = relative(ROOT, full).replace(/\\/g, '/');
-    if (SKIP_FILES.has(relPath)) continue;
+    if (SKIP_FILES.has(relPath) || SKIP_DIR_PREFIXES.some((p) => relPath.startsWith(p))) continue;
     if (statSync(full).isDirectory()) out.push(...mdFiles(full));
     else if (name.endsWith('.md')) out.push(full);
   }
