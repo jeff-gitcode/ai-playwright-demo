@@ -1,8 +1,7 @@
 # System Architecture — ai-playwright-demo
 
 - **Date:** 2026-12-30
-- **Source URL:** https://mp.weixin.qq.com/s/EajgkurRR17jA1j__FGcUw
-- **Source title:** `AI + Playwright-cli + Skills驱动 UI 自动化测试脚本生成提效 80%（附完整流程）`
+
 - **Repository / commit:** `D:/dev/ai-playwright-demo` @ `2bd77fd` (remote `origin https://github.com/jeff-gitcode/ai-playwright-demo`, clean and pushed)
 - **Scope:** full Parts I–IV
 - **Method:** `jeff-explore-code-skill` invoked with `codegraph` CLI fallback (CodeGraph **MCP** tool `codegraph_explore` not exposed in this harness): `codegraph init --local-only -y .` + `codegraph sync .` → indexed 52 files, 462 nodes, 986 edges (1.39 MB); `codegraph explore "runSuite makeCaseFor cliCommand human gate signoff" -p .` → call path `runSuite (evals/runner.mjs:12)` → `makeCaseFor (evals/adapter.mjs:6)` → `runHumanGateJourney (src/cli-runner.mjs:189)` → `cliCommand (src/cli-runner.mjs:29)` and blast-radius callers/tests; `codegraph explore "probeMcp runLocalAgent recordUserJourneyVideo" -p .` → 34 symbols across 4 files including `runMcpLoginJourney (src/mcp-runner.mjs:14)`; `codegraph explore "runLocalWorkflow buildReport writeReport" -p .` → `buildReport (src/report.mjs:6)` with 9 callers across live workflow, local agent, runner, and checks. Combined with targeted static reads and observed local runs; GitNexus/PR/blame **NOT VERIFIED**.

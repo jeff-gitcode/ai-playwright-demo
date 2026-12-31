@@ -1,6 +1,6 @@
 # ai-playwright-demo — AI + playwright-cli + Skills UI Automation POC
 
-Local, deterministic POC of the four-step workflow in [`AI + Playwright-cli + Skills驱动 UI 自动化测试脚本生成提效 80%（附完整流程）`](https://mp.weixin.qq.com/s/EajgkurRR17jA1j__FGcUw):
+Local, deterministic POC of the four-step workflow in:
 
 1. **需求 → 用例:** templated requirement-to-cases Skill (`skills/requirements-to-cases/SKILL.md`)
 2. **用例 → 执行:** real `playwright-cli` driving a local synthetic login→Products app, with disk-backed YAML snapshots, PNG screenshots, and latest-ref discipline
